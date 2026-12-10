@@ -5,7 +5,7 @@ language: "en"
 canonical_url: "https://klawoffice.kr/guide-victim"
 alternate_language_url: "https://klawoffice.kr/ko/guide-victim"
 publisher: "K LAW OFFICE"
-date_modified: "2026-07-28"
+date_modified: "2026-12-11"
 ---
 
 Legal Guide · Criminal
@@ -45,9 +45,9 @@ You may also refer to:
 -   Review rights depend on whether the person is a victim, complainant, or accuser and on whether the decision is a police non-referral or a prosecutorial non-prosecution decision.
 -   Victims may have rights to state an opinion or observe proceedings in circumstances defined by law.
 
-**If the case is closed:** An eligible person may object to a police non-referral decision. A complainant or accuser may appeal a prosecutor's non-prosecution decision to the competent higher prosecutors' office, and an eligible complainant may seek court review after the required steps. Standing and short deadlines must be checked for the particular notice.
+**If the case is closed:** An eligible person may object to a police non-referral decision. A complainant or accuser who wishes to challenge a prosecutor's non-prosecution decision generally has 30 days from receipt of notice to file a written appeal addressed to the head of the competent regional prosecution office (광역공소청장), through the local prosecution office or branch to which the prosecutor belongs. A person who qualifies for court review (재정신청) submits the application to the head of the local prosecution office or branch, generally after first appealing the non-prosecution decision. Check eligibility, deadlines, and transitional rules for the particular notice.
 
-**Scheduled institutional change:** The Prosecutors' Office Act is scheduled to be repealed when the Public Prosecution Service Act takes effect on October 2, 2026. For filings, notices, or review steps taken on or after that date—including matters that began earlier—confirm the applicable institution names, deadlines, and transitional rules.
+**Public Prosecution Service Act:** The Act took effect on October 2, 2026. For cases handled under the former system, transitional rules may apply depending on when the decision was made and notice was given.
 
 ## Compensation and Civil Claims
 
@@ -68,8 +68,8 @@ This guide references the following official sources. Rights and remedies vary b
 -   [Crime Victim Protection Act — official current text](https://www.law.go.kr/법령/범죄피해자보호법)
 -   [Act on Special Cases Concerning Expedition of Legal Proceedings — compensation orders, Article 25](https://law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0025&lsiSeq=286417&urlMode=lsScJoRltInfoR)
 -   [Supreme Court — compensation-order guide](https://www.scourt.go.kr/nm/minwon/faq/FaqViewAction.work?bulletinid=47549&functioncode=2203&mode=B&pageIndex=1&pageIndexB=1&searchWord=&search_gubun=13)
--   [Prosecutors' Office Act — current prosecutorial appeal procedure](https://www.law.go.kr/법령/검찰청법)
--   [Public Prosecution Service Act — scheduled to take effect October 2, 2026](https://www.law.go.kr/법령/공소청법)
+-   [Criminal Procedure Act: complaints and accusations, non-referral objections, and court review](https://www.law.go.kr/법령/형사소송법)
+-   [Public Prosecution Service Act, Article 57: appeals against non-prosecution](https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1035298851)
 
 ### Need Assistance?
 

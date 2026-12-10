@@ -5,7 +5,7 @@ language: "ko"
 canonical_url: "https://klawoffice.kr/ko/guide-victim"
 alternate_language_url: "https://klawoffice.kr/guide-victim"
 publisher: "K LAW OFFICE"
-date_modified: "2026-07-28"
+date_modified: "2026-12-11"
 ---
 
 법률 가이드 · 형사
@@ -43,9 +43,9 @@ K LAW OFFICE 제공
 -   불복 권리는 피해자·고소인·고발인의 지위와 경찰 불송치 또는 검사 불기소 중 어떤 처분인지에 따라 달라집니다.
 -   법이 정한 경우 재판에서 의견을 진술하거나 절차를 방청할 수 있습니다.
 
-**사건이 종결된 경우:** 적격자는 경찰 불송치에 이의신청을 할 수 있습니다. 고소인 또는 고발인은 검사 불기소에 관할 고등검찰청 항고를 검토할 수 있고, 적격 고소인은 필요한 절차를 거쳐 재정신청을 할 수 있습니다. 통지별 신청 자격과 짧은 기간 제한을 확인해야 합니다.
+**사건이 종결된 경우:** 법이 정한 신청권자는 경찰의 불송치 결정에 이의신청을 할 수 있습니다. 검사의 불기소처분에 불복하는 고소인 또는 고발인은 원칙적으로 통지를 받은 날부터 30일 이내에 해당 검사가 소속된 지방공소청 또는 지청을 거쳐 관할 광역공소청장에게 서면으로 항고할 수 있습니다. 재정신청 자격이 있는 사람은 원칙적으로 항고를 거친 뒤 지방공소청장 또는 지청장에게 신청서를 제출합니다. 구체적인 신청 자격, 기간 및 경과규정은 해당 통지와 적용 법령을 확인하십시오.
 
-**예정된 제도 변경:** 2026년 10월 2일 공소청법 시행과 함께 검찰청법이 폐지될 예정입니다. 그 전에 시작된 사건이라도 그날 이후 이루어지는 서류 제출, 통지 또는 불복절차에는 적용 기관 명칭, 기간 및 경과규정을 다시 확인해야 합니다.
+**공소청법 시행:** 공소청법은 2026년 10월 2일부터 시행되었습니다. 종전 제도에서 진행된 사건은 처분과 통지 시점에 따라 경과규정이 적용될 수 있습니다.
 
 ## 손해배상 및 민사 청구
 
@@ -66,8 +66,8 @@ K LAW OFFICE 제공
 -   [범죄피해자 보호법 현행 본문](https://www.law.go.kr/법령/범죄피해자보호법)
 -   [소송촉진 등에 관한 특례법 제25조 — 배상명령](https://law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0025&lsiSeq=286417&urlMode=lsScJoRltInfoR)
 -   [대한민국 법원 — 배상명령 안내](https://www.scourt.go.kr/nm/minwon/faq/FaqViewAction.work?bulletinid=47549&functioncode=2203&mode=B&pageIndex=1&pageIndexB=1&searchWord=&search_gubun=13)
--   [검찰청법 — 현행 불기소 항고절차](https://www.law.go.kr/법령/검찰청법)
--   [공소청법 — 2026년 10월 2일 시행 예정](https://www.law.go.kr/법령/공소청법)
+-   [형사소송법: 고소·고발, 불송치 이의신청 및 재정신청](https://www.law.go.kr/법령/형사소송법)
+-   [공소청법 제57조: 불기소 처분에 대한 항고](https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1035298851)
 
 ### 도움이 필요하신가요?
 

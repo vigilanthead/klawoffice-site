@@ -5,7 +5,7 @@ language: "en"
 canonical_url: "https://klawoffice.kr/guide-criminal-complaint"
 alternate_language_url: "https://klawoffice.kr/ko/guide-criminal-complaint"
 publisher: "K LAW OFFICE"
-date_modified: "2026-07-28"
+date_modified: "2026-12-11"
 ---
 
 Legal Guide · Criminal
@@ -26,9 +26,8 @@ Generally, a victim of a crime may file a criminal complaint regardless of Korea
 
 ## Where and How to File
 
--   **Police station (경찰서):** Most complaints are filed at the police station with jurisdiction over where the crime occurred or where the suspect is located.
--   **Prosecutor's office (검찰청):** Complaints can also be filed directly with the prosecutor, though this is less common for initial filings.
--   **Written complaint (고소장):** Although a complaint may be oral where the law permits, a written complaint can state the facts, potentially relevant provisions, and supporting material in an organized form.
+-   **Where to file:** Under Article 237 of the Criminal Procedure Act, a complaint or accusation is made to a judicial police officer, either in writing or orally. If you are unsure which police station to contact, ask at a nearby station.
+-   **Written complaint (고소장):** A written complaint can state the facts, potentially relevant provisions, and supporting material in an organized form.
 
 **Time limits:** The criminal statute of limitations and any separate complaint period must both be checked. For an offence prosecutable only upon complaint (친고죄), the complaint generally must be filed within six months after the complainant learns the offender's identity, subject to statutory exceptions. This is different from an offence that cannot be prosecuted against the victim's expressed wishes (반의사불벌죄). Filing promptly helps preserve the available procedures and evidence.
 
@@ -38,9 +37,9 @@ Generally, a victim of a crime may file a criminal complaint regardless of Korea
 -   You may be called in as the complaining witness (고소인) to provide a statement. Prepare a clear, chronological account of events.
 -   After a police investigation, a case supported by reasonable suspicion is generally transferred to the prosecution. The police may instead make a non-referral decision under the statutory procedure.
 -   The prosecutor may indict, seek a summary order from the court, or make a non-prosecution decision. The court—not the prosecutor—issues any summary order.
--   Depending on standing and the decision, a complainant may object to a police non-referral decision, appeal a prosecutor's non-prosecution decision to the competent higher prosecutors' office, and in eligible cases seek court review (재정신청) after the required steps. Short deadlines can apply.
+-   An eligible person may object to a police non-referral decision. A complainant or accuser who wishes to challenge a prosecutor's non-prosecution decision generally has 30 days from receipt of notice to file a written appeal addressed to the head of the competent regional prosecution office (광역공소청장), through the local prosecution office or branch to which the prosecutor belongs. A person who qualifies for court review (재정신청) submits the application to the head of the local prosecution office or branch, generally after first appealing the non-prosecution decision. Check eligibility, deadlines, and transitional rules for the particular notice.
 
-**Scheduled institutional change:** The Prosecutors' Office Act is scheduled to be repealed when the Public Prosecution Service Act takes effect on October 2, 2026. For filings, notices, or review steps taken on or after that date—including matters that began earlier—confirm the applicable institution names, deadlines, and transitional rules.
+**Public Prosecution Service Act:** The Act took effect on October 2, 2026. For cases handled under the former system, transitional rules may apply depending on when the decision was made and notice was given.
 
 ## Evidence and Case Preparation
 
@@ -64,8 +63,7 @@ This guide references the following official sources. Complaint periods and revi
 
 -   [Criminal Procedure Act — complaints, non-referral, and court review](https://www.law.go.kr/법령/형사소송법)
 -   [Supreme Court — official summary-order procedure guide](https://jifi.scourt.go.kr/foreigner/ko/html/proceedings/criminal/introduction_summary.html)
--   [Prosecutors' Office Act — current prosecutorial appeal procedure](https://www.law.go.kr/법령/검찰청법)
--   [Public Prosecution Service Act — scheduled to take effect October 2, 2026](https://www.law.go.kr/법령/공소청법)
+-   [Public Prosecution Service Act, Article 57: appeals against non-prosecution](https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1035298851)
 
 ### Need Assistance?
 
