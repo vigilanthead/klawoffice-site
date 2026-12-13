@@ -1,7 +1,7 @@
 # Privacy Policy
 
 **K LAW OFFICE**  
-Effective date: March 7, 2026
+Effective date: December 14, 2026
 
 K LAW OFFICE processes personal information in accordance with the Personal Information Protection Act of the Republic of Korea (PIPA) and other applicable laws.
 
@@ -12,7 +12,7 @@ After engagement, identification and contact information, case facts, evidence, 
 
 Technical information such as IP address, access time, requested URL, browser or user-agent information, and security or traffic metadata may be processed to deliver and protect the website. K LAW OFFICE does not create a user-account database or marketing profile from these data.
 
-This website does not provide user accounts, online payment, or a web inquiry form.
+This website offers no user accounts or online payments. With consent, the recovery center uses your mobile number, callback preferences and consent record until scheduling is complete and then deletes them without delay. Self-assessment answers are excluded. Separate from technical traffic, we request separate consent to transmit these details electronically upon submission to Cloudflare, Inc. (USA, legal@cloudflare.com) for email delivery and related security processing for as long as required for those tasks. Leave the box unchecked to decline and email kim@klawoffice.kr instead.
 
 ## 2. Sensitive information and unique identifiers
 Such information is processed only where a separate consent or specific legal basis is available under PIPA Articles 23 and 24 and related laws.
@@ -22,7 +22,7 @@ K LAW OFFICE does not sell personal information. Information may be disclosed wh
 
 ## 4. Service providers
 - Microsoft Corporation — business email and related Microsoft 365 cloud communications and storage.
-- Cloudflare, Inc. — website hosting and delivery, content delivery network functions, network security, and traffic management.
+- Cloudflare, Inc. — website hosting and delivery, content delivery network functions, network security, and traffic management, callback email delivery and bot prevention.
 
 ## 5. International transfer and processing
 Cloudflare operates a globally distributed network. Technical information may be processed outside Korea as necessary to provide this website. The principal data importer identified in Cloudflare's Data Processing Addendum is Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA (legal@cloudflare.com).
