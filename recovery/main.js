@@ -202,13 +202,13 @@ async function booking(back){
     if(/^[A-Z0-9-]{1,32}$/.test(result.code||''))detail=result.code
     if(!response.ok||!result.accepted)throw Error()
    }catch{
-    if(container.isConnected){token='';err.textContent=(detail.startsWith('VERIFY')?'보안 확인이 만료되었거나 완료되지 않았습니다. 확인 후 다시 시도해 주세요.':detail==='ORIGIN'||detail.startsWith('HTTP-400')?'신청이 접수되지 않았습니다. 입력 내용을 확인하고 다시 시도해 주세요.':'발송 여부를 확인하지 못했습니다. 중복 신청 전 사무실에 확인해 주세요.')+' ('+detail+')';send.disabled=true;window.turnstile.reset(widget)}
+    if(container.isConnected){token='';err.textContent=(detail.startsWith('VERIFY')?'보안 확인이 만료되었거나 완료되지 않았습니다. 확인 후 다시 시도해 주세요.':detail==='MAIL-REDIRECT'||/^MAIL-4\d\d-/.test(detail)?'신청을 전송하지 못했습니다. kim@klawoffice.kr로 문의해 주세요.':detail==='ORIGIN'||detail.startsWith('HTTP-400')?'신청이 접수되지 않았습니다. 입력 내용을 확인하고 다시 시도해 주세요.':'발송 여부를 확인하지 못했습니다. 중복 신청 전 사무실에 확인해 주세요.')+' ('+detail+')';send.disabled=true;window.turnstile.reset(widget)}
     return
    }
    if(!container.isConnected)return
    clearWidget()
   }
-  modal('상담 신청',live?'상담 요청을 발송 서비스에 전달했습니다.':'가상 접수를 마쳤습니다.',`<div class="note">희망 일시　${day} · ${period}</div><p>${live?'메일 도착과 예약은 아직 확정되지 않았습니다. 사무실과 통화 후 일정을 확정해 주세요.':'사무실에 전달된 정보는 없습니다. 실제 서비스에서는 사무실이 희망 시간을 확인한 뒤 전화로 일정을 조율합니다.'}</p>`+group(button('finish','확인'),end))
+  modal('상담 신청',live?'상담 신청을 보냈습니다.':'가상 접수를 마쳤습니다.',`<div class="note">희망 일시　${day} · ${period}</div><p>${live?'예약은 사무실과 통화 후 확정됩니다.':'사무실에 전달된 정보는 없습니다. 실제 서비스에서는 사무실이 희망 시간을 확인한 뒤 전화로 일정을 조율합니다.'}</p>`+group(button('finish','확인'),end))
   on('finish',()=>d.close());goBack()
  }
 }

@@ -142,10 +142,11 @@ async function handleCallback({request,env}){
   const v=await check.json()
   if(!check.ok||v.success!==true||v.hostname!==host||v.action!=='callback')return fail('VERIFY-'+(v['error-codes']?.includes('timeout-or-duplicate')?'EXPIRED':v.success?'SITE':'INVALID'),403)
   stage='MAIL'
-  const mail=await fetch('https://api.cloudflare.com/client/v4/accounts/'+env.CF_ACCOUNT_ID+'/email/sending/send',{method:'POST',redirect:'error',headers:{Authorization:'Bearer '+env.EMAIL_TOKEN,'Content-Type':'application/json'},body:JSON.stringify({to,from:env.MAIL_FROM,subject:'상담 연락 요청',text:['연락처 '+phone,'희망일 '+day+' '+period+' (한국 시간)','연락 및 국외 이전 동의 확인 '+new Date().toISOString(),'보유 안내 '+"연락 및 상담 일정 조율이 끝날 때까지"].join('\n')}),signal:AbortSignal.timeout(9000)})
+  const mail=await fetch('https://api.cloudflare.com/client/v4/accounts/'+env.CF_ACCOUNT_ID+'/email/sending/send',{method:'POST',redirect:'manual',headers:{Authorization:'Bearer '+env.EMAIL_TOKEN,'Content-Type':'application/json'},body:JSON.stringify({to,from:env.MAIL_FROM,subject:'상담 연락 요청',text:['연락처 '+phone,'희망일 '+day+' '+period+' (한국 시간)','연락 및 국외 이전 동의 확인 '+new Date().toISOString(),'보유 안내 '+"연락 및 상담 일정 조율이 끝날 때까지"].join('\n')}),signal:AbortSignal.timeout(9000)})
+  if(mail.status>=300&&mail.status<400)return fail('MAIL-REDIRECT')
   stage='MAIL-'+mail.status
   const res=await mail.json()
   if(!mail.ok||res.success!==true||!['delivered','queued'].some(k=>Array.isArray(res.result?.[k])&&res.result[k].includes(to)))return fail(stage+"-"+(Number(res.errors?.[0]?.code)||0))
   return reply(200,{accepted:true})
- }catch{return fail(stage)}
+ }catch(error){return fail(stage+(error?.name==='TimeoutError'?'-TIMEOUT':error?.name==='TypeError'?'-REQUEST':'-RESPONSE'))}
 }
