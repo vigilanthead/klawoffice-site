@@ -178,10 +178,11 @@ async function booking(back){
  if(live){
   try{
    send.disabled=true
+   err.textContent='보안 확인 중입니다.'
    if(!loader)loader=new Promise((resolve,reject)=>{const s=document.createElement('script');s.onload=resolve;s.onerror=reject;s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';document.head.append(s)})
    await loader
    if(!container.isConnected)return
-   widget=window.turnstile.render(container,{sitekey:config.siteKey,action:'callback',size:'flexible',callback:t=>{token=t;send.disabled=false},'expired-callback':()=>{token='';send.disabled=true},'error-callback':()=>{token='';send.disabled=true;err.textContent='보안 확인에 실패했습니다. 다시 열거나 kim@klawoffice.kr로 문의해 주세요.'}})
+   widget=window.turnstile.render(container,{sitekey:config.siteKey,action:'callback',size:'flexible',callback:t=>{token=t;send.disabled=false;if(err.textContent==='보안 확인 중입니다.')err.textContent=''},'expired-callback':()=>{token='';send.disabled=true},'error-callback':()=>{token='';send.disabled=true;err.textContent='보안 확인에 실패했습니다. 다시 열거나 kim@klawoffice.kr로 문의해 주세요.'}})
   }catch{loader=null;err.textContent='자동 접수 방지 확인을 불러오지 못했습니다. 새로고침해 주세요.';return}
  }
  send.onclick=async()=>{
@@ -192,13 +193,16 @@ async function booking(back){
   if(!$('overseas').checked){err.textContent='국외 이전 안내를 확인해 주세요. 동의하지 않으시면 이메일로 문의하실 수 있습니다.';return}
   if(live&&!token){err.textContent='자동 접수 방지 확인을 마쳐 주세요.';return}
   if(live){
+   let detail='NETWORK'
    send.disabled=true;err.textContent='신청 내용을 전송하고 있습니다.'
    try{
-    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone,day,period,consent:true,overseas:true,token}),signal:AbortSignal.timeout(18000)})
+    const response=await fetch(endpoint,{method:'POST',referrerPolicy:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone,day,period,consent:true,overseas:true,token}),signal:AbortSignal.timeout(18000)})
+    detail='HTTP-'+response.status
     const result=await response.json()
+    if(/^[A-Z0-9-]{1,32}$/.test(result.code||''))detail=result.code
     if(!response.ok||!result.accepted)throw Error()
    }catch{
-    if(container.isConnected){token='';err.textContent='발송 여부를 확인하지 못했습니다. 중복 신청 전 사무실에 확인해 주세요.';send.disabled=false;window.turnstile.reset(widget)}
+    if(container.isConnected){token='';err.textContent=(detail.startsWith('VERIFY')?'보안 확인이 만료되었거나 완료되지 않았습니다. 확인 후 다시 시도해 주세요.':detail==='ORIGIN'||detail==='HTTP-400'?'신청이 접수되지 않았습니다. 입력 내용을 확인하고 다시 시도해 주세요.':'발송 여부를 확인하지 못했습니다. 중복 신청 전 사무실에 확인해 주세요.')+' ('+detail+')';send.disabled=true;window.turnstile.reset(widget)}
     return
    }
    if(!container.isConnected)return

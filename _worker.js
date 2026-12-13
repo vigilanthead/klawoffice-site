@@ -122,25 +122,30 @@ async function handleCallback({request,env}){
  if(new URL(request.url).origin!==origin||env.CONTACT_ENABLED!=='yes'||!['EMAIL_TOKEN','CF_ACCOUNT_ID','MAIL_FROM','TURNSTILE_KEY','TURNSTILE_SECRET'].every(k=>env[k])||!/^[-a-zA-Z0-9._]+@([a-zA-Z0-9-]+\.)*klawoffice\.kr$/.test(env.MAIL_FROM)||!/^[a-f0-9]{32}$/.test(env.CF_ACCOUNT_ID))return reply(503)
  if(request.method==='GET')return reply(200,{siteKey:env.TURNSTILE_KEY,retention:"연락 및 상담 일정 조율이 끝날 때까지"})
  if(request.method!=='POST')return reply(405)
- if(request.headers.get('Origin')!==origin)return reply(403)
+ if(request.headers.get('Origin')!==origin)return reply(403,{accepted:false,code:'ORIGIN'})
  if(!/^application\/json(?:;|$)/i.test(request.headers.get('Content-Type')||'')||Number(request.headers.get('Content-Length'))>4096)return reply(400)
  let data
  try{
   const reader=request.body.getReader(),chunks=[];let size=0
   while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>4096){await reader.cancel();return reply(413)}chunks.push(value)}
-  data=JSON.parse(await new Blob(chunks).text())
+  const bytes=new Uint8Array(size);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length}
+  data=JSON.parse(new TextDecoder().decode(bytes))
  }catch{return reply(400)}
  if(!data||Object.keys(data).sort().join()!=='consent,day,overseas,period,phone,token')return reply(400)
  const {phone,day,period,consent,token}=data
  if(typeof phone!=='string'||!/^010\d{8}$/.test(phone)||phone==='01000000000'||!['오전','오후','시간 협의'].includes(period)||consent!==true||data.overseas!==true||typeof token!=='string'||!token||token.length>2048)return reply(400)
  if(typeof day!=='string'||!/^20\d\d-\d\d-\d\d$/.test(day)||!Number.isFinite(Date.parse(day))||!new Date(day).toISOString().startsWith(day)||day<new Date(Date.now()+32400000).toISOString().slice(0,10))return reply(400)
+ let stage='VERIFY'
+ const fail=(code,status=502)=>reply(status,{accepted:false,code})
  try{
   const check=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',body:new URLSearchParams({secret:env.TURNSTILE_SECRET,response:token}),signal:AbortSignal.timeout(4500)})
   const v=await check.json()
-  if(!check.ok||v.success!==true||v.hostname!==host||v.action!=='callback')return reply(403)
+  if(!check.ok||v.success!==true||v.hostname!==host||v.action!=='callback')return fail('VERIFY-'+(v['error-codes']?.includes('timeout-or-duplicate')?'EXPIRED':v.success?'SITE':'INVALID'),403)
+  stage='MAIL'
   const mail=await fetch('https://api.cloudflare.com/client/v4/accounts/'+env.CF_ACCOUNT_ID+'/email/sending/send',{method:'POST',redirect:'error',headers:{Authorization:'Bearer '+env.EMAIL_TOKEN,'Content-Type':'application/json'},body:JSON.stringify({to,from:env.MAIL_FROM,subject:'상담 연락 요청',text:['연락처 '+phone,'희망일 '+day+' '+period+' (한국 시간)','연락 및 국외 이전 동의 확인 '+new Date().toISOString(),'보유 안내 '+"연락 및 상담 일정 조율이 끝날 때까지"].join('\n')}),signal:AbortSignal.timeout(9000)})
+  stage='MAIL-'+mail.status
   const res=await mail.json()
-  if(!mail.ok||res.success!==true||!['delivered','queued'].some(k=>Array.isArray(res.result?.[k])&&res.result[k].includes(to)))return reply(502)
+  if(!mail.ok||res.success!==true||!['delivered','queued'].some(k=>Array.isArray(res.result?.[k])&&res.result[k].includes(to)))return fail(stage+"-"+(Number(res.errors?.[0]?.code)||0))
   return reply(200,{accepted:true})
- }catch{return reply(502)}
+ }catch{return fail(stage)}
 }
