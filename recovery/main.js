@@ -153,7 +153,7 @@ async function booking(back){
   try{
    const response=await fetch(endpoint,{cache:'no-store',signal:AbortSignal.timeout(8000)})
    config=await response.json()
-   if(!config.siteKey||!config.retention||!response.ok)throw Error()
+   if(config.version!==3||!config.siteKey||!config.retention||!response.ok)throw Error()
   }catch{
    if(pending.isConnected){modal('상담 신청','지금은 온라인 접수가 어렵습니다.','<p>접수된 내용은 없습니다. 사무실 연락처는 kim@klawoffice.kr입니다.</p>'+end);goBack()}
    return
@@ -196,13 +196,13 @@ async function booking(back){
    let detail='NETWORK'
    send.disabled=true;err.textContent='신청 내용을 전송하고 있습니다.'
    try{
-    const response=await fetch(endpoint,{method:'POST',referrerPolicy:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone,day,period,consent:true,overseas:true,token}),signal:AbortSignal.timeout(18000)})
-    detail='HTTP-'+response.status
+    const response=await fetch(endpoint,{method:'POST',referrerPolicy:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone,day,period,consent:true,overseas:true,token}),signal:AbortSignal.timeout(24000)})
+    detail='HTTP-'+response.status+(response.headers.get('content-type')?.includes('json')?'-JSON':'-OTHER')
     const result=await response.json()
     if(/^[A-Z0-9-]{1,32}$/.test(result.code||''))detail=result.code
     if(!response.ok||!result.accepted)throw Error()
    }catch{
-    if(container.isConnected){token='';err.textContent=(detail.startsWith('VERIFY')?'보안 확인이 만료되었거나 완료되지 않았습니다. 확인 후 다시 시도해 주세요.':detail==='ORIGIN'||detail==='HTTP-400'?'신청이 접수되지 않았습니다. 입력 내용을 확인하고 다시 시도해 주세요.':'발송 여부를 확인하지 못했습니다. 중복 신청 전 사무실에 확인해 주세요.')+' ('+detail+')';send.disabled=true;window.turnstile.reset(widget)}
+    if(container.isConnected){token='';err.textContent=(detail.startsWith('VERIFY')?'보안 확인이 만료되었거나 완료되지 않았습니다. 확인 후 다시 시도해 주세요.':detail==='ORIGIN'||detail.startsWith('HTTP-400')?'신청이 접수되지 않았습니다. 입력 내용을 확인하고 다시 시도해 주세요.':'발송 여부를 확인하지 못했습니다. 중복 신청 전 사무실에 확인해 주세요.')+' ('+detail+')';send.disabled=true;window.turnstile.reset(widget)}
     return
    }
    if(!container.isConnected)return
