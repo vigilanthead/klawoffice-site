@@ -191,15 +191,21 @@ html:lang(en) .practice-hero h1 {
   text-wrap:pretty;
 }
 @media (min-width:760px) {
-  .guide-page .sub-hero-content {padding-right:206px}
+  .guide-page .sub-hero-content {
+    padding-right:206px;
+    background-color:#102a43;
+  }
   .guide-page .sub-hero-content::after {
     content:"";
     position:absolute;
     inset:0 22px 0 auto;
     width:144px;
-    background:url("/assets/logo-symbol.png") center / contain no-repeat;
-    filter:brightness(0) invert(1);
-    opacity:.14;
+    background:url("/assets/logo-symbol.png") center / 140% auto no-repeat;
+    /* The source has white paper around the mark. Only the ink should lighten the banner. */
+    filter:grayscale(1) invert(1);
+    mix-blend-mode:screen;
+    opacity:.2;
+    pointer-events:none;
   }
 }
 
