@@ -16,7 +16,7 @@ What foreign victims should know about their rights and the criminal process
 
 Presented by K LAW OFFICE
 
-## Victims Have Rights in the Korean Criminal Process
+## What rights do crime victims have in Korea?
 
 Korean law gives crime victims a number of participation, notice, protection, and support rights, but the exact right depends on the offence, the victim's procedural status, and the stage of the case. Foreign victims can use core criminal procedures, while interpretation, state relief, and special victim-counsel schemes each have their own requirements.
 

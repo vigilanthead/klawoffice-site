@@ -5,7 +5,7 @@ language: "ko"
 canonical_url: "https://klawoffice.kr/ko/"
 alternate_language_url: "https://klawoffice.kr/"
 publisher: "K LAW OFFICE"
-date_modified: "2026-10-02"
+date_modified: "2026-12-17"
 ---
 
 변호사 김동현 법률사무소
@@ -22,13 +22,19 @@ date_modified: "2026-10-02"
 
 ![K LAW OFFICE — 민사 · 형사 · 분쟁 해결](/assets/hero-main-dispute-resolution.png)
 
-[현재 상황에 맞는 법률 가이드 →](/ko/legal-guides/)
+## 어떤 문제를 겪고 계신가요?
 
-**세심한 사건 수행**법령과 절차에 기반한 명확한 법률 조언 및 사건 대리
+- [경찰로부터 조사 출석 요청을 받았습니다](/ko/guide-police)
+- 부동산 매매·임대차 과정에서 문제가 생겼습니다
+  - [매매대금·계약 분쟁](/ko/guide-contract-disputes)
+  - [임대차·보증금](/ko/guide-rent)
+- [임금 또는 해고 문제가 있습니다](/ko/guide-workplace)
 
-**민사·형사 및 기업 법무**개인과 기업을 위한 분쟁 대응 및 법률 자문
+**세심한 사건 수행** 법령과 절차에 기반한 명확한 법률 조언 및 사건 대리
 
-**전국 어디든**법정 안과 밖 모두에서 신뢰할 수 있는 조력자 역할
+**민사·형사 및 기업 법무** 개인과 기업을 위한 분쟁 대응 및 법률 자문
+
+**전국 어디든** 법정 안과 밖 모두에서 신뢰할 수 있는 조력자 역할
 
 K LAW OFFICE 소개
 

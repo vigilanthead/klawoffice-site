@@ -5,7 +5,7 @@ language: "en"
 canonical_url: "https://klawoffice.kr/guide-police"
 alternate_language_url: "https://klawoffice.kr/ko/guide-police"
 publisher: "K LAW OFFICE"
-date_modified: "2026-07-28"
+date_modified: "2026-12-17"
 ---
 
 Legal Guide · Criminal
@@ -16,9 +16,13 @@ What foreigners should know when contacted by Korean police
 
 Presented by K LAW OFFICE
 
-## The Basic Framework
+## Does a call from the police mean I am a suspect?
 
-Police conduct the initial investigation. When they find reasonable grounds to suspect an offence, they generally transfer the case to the prosecution; otherwise, a non-referral decision may be made under the statutory procedure. Being contacted does not by itself establish that you are a suspect—you may instead be a witness, complainant, or victim—so first confirm your procedural status.
+A call from the police alone does not mean you are a suspect. The police may be contacting you as a witness, complainant, or victim. Ask why they are calling and in what capacity they want to speak with you.
+
+## What happens after the initial investigation?
+
+Police conduct the initial investigation. When they find reasonable grounds to suspect an offence, they generally transfer the case to the prosecution. Otherwise, a non-referral decision may be made under the statutory procedure.
 
 ## Requests to Appear and Compulsory Measures
 
