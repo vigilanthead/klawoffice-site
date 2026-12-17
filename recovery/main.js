@@ -28,11 +28,28 @@ function modal(tag,title,content){
  $('title').focus({preventScroll:true});d.scrollTop=0
 }
 on('close',()=>d.close())
-d.addEventListener('close',()=>b.replaceChildren())
+d.addEventListener('close',()=>{if(!d.open)b.replaceChildren()})
 function menu(open){$('menu').setAttribute('aria-expanded',String(open));$('nav').classList.toggle('open',open)}
+const compactMenu=matchMedia('(max-width:975px)')
+function placeNav(){
+ menu(false)
+ const actions=$('menu').parentElement
+ if(compactMenu.matches)actions.after($('nav'))
+ else actions.before($('nav'))
+}
+placeNav()
+compactMenu.addEventListener('change',placeNav)
 on('menu',()=>menu(!$('nav').classList.contains('open')))
 on('nav',()=>menu(false))
-document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('nav').classList.contains('open')){
+  menu(false)
+  $('menu').focus()
+ }
+})
+for(const event of ['focusin','click'])document.addEventListener(event,e=>{
+ if(!$('menu').contains(e.target)&&!$('nav').contains(e.target))menu(false)
+})
 function options(id,labels,fn){
  labels.forEach((label,i)=>{
   const item=document.createElement('button')
@@ -142,30 +159,100 @@ const endpoint='/api/recovery-contact'
 const today=()=>new Date(Date.now()+32400000).toISOString().slice(0,10)
 let widget,loader
 function clearWidget(){if(widget!==undefined){window.turnstile?.remove(widget);widget=undefined}}
-d.addEventListener('close',clearWidget)
+d.addEventListener('close',()=>{if(!d.open)clearWidget()})
+window.addEventListener('pagehide',()=>{
+ if(d.open){
+  d.close()
+  clearWidget()
+  b.replaceChildren()
+ }
+})
+
+// Keep the current tab informed across modal closure and refresh. Never persist form data.
+const noticeKey='klaw.callback.v4'
+let pendingRequest,notice
+function remember(state){
+ notice=state?{state,until:Date.now()+30*60*1000}:null
+ try{
+  if(notice)sessionStorage.setItem(noticeKey,JSON.stringify(notice))
+  else sessionStorage.removeItem(noticeKey)
+  return true
+ }catch{return false}
+}
+function recentState(){
+ if(pendingRequest)return 'pending'
+ if(!notice){
+  try{notice=JSON.parse(sessionStorage.getItem(noticeKey))}catch{return null}
+ }
+ if(!notice)return null
+ if(!Number.isFinite(notice.until)||notice.until<=Date.now()){remember(null);return null}
+ // After a reload a pending request may already have reached the mail service.
+ return notice.state==='accepted'?'accepted':'uncertain'
+}
+async function sendRequest(data){
+ try{
+  const response=await fetch(endpoint,{method:'POST',referrerPolicy:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(24000)})
+  const result=await response.json()
+  if(response.ok&&result.accepted===true)return {state:'accepted',replayed:result.replayed===true}
+  const code=typeof result.code==='string'?result.code:''
+  if(result.rejected===true||code==='MAIL-REJECTED')return {state:'rejected',code}
+  if(code.startsWith('VERIFY-')||code==='ORIGIN'||response.status===400||code==='STORAGE')return {state:'rejected',code}
+ }catch{}
+ return {state:'uncertain'}
+}
+const office='<a href="mailto:kim@klawoffice.kr">kim@klawoffice.kr</a>'
+async function receipt(state,back,when=''){
+ const end=back?button('back','진단 결과로 돌아가기','plain'):''
+ if(state==='pending'){
+  modal('상담 신청','상담 신청을 보내고 있습니다.','<p>창을 닫아도 전송은 계속됩니다. 잠시 후 신청 화면에서 결과를 확인해 주세요.</p>')
+  const heading=$('title')
+  const result=await pendingRequest
+  if(!heading.isConnected||!d.open)return
+  state=result.state
+ }
+ if(state==='rejected'){
+  modal('상담 신청','신청을 전송하지 못했습니다.','<p>다시 시도하거나 '+office+'로 문의해 주세요.</p>'+group(button('retry','다시 신청하기'),end))
+  on('retry',()=>booking(back))
+ }else{
+  if(state==='accepted'){
+   modal('상담 신청','상담 신청을 보냈습니다.',(when?'<div class="note" id="requestedTime"></div>':'')+
+    '<p>예약은 사무실과 통화 후 확정됩니다. 변경 사항은 '+office+'로 알려 주세요.</p>'+group(button('finish','확인'),end))
+   if(when)$('requestedTime').textContent=when
+  }else{
+   modal('상담 신청','발송 여부를 확인하지 못했습니다.',
+    '<p>이미 신청이 전달됐을 수 있습니다. 중복 신청을 피하려면 다시 보내지 말고 '+office+'로 접수 여부를 확인해 주세요.</p>'+group(button('finish','확인'),end))
+  }
+  on('finish',()=>d.close())
+ }
+ if(back)on('back',back)
+}
 async function booking(back){
  const end=back?button('back','진단 결과로 돌아가기','plain'):''
  const goBack=()=>{if(back)on('back',()=>{clearWidget();back()})}
  let config={retention:'연락 및 상담 일정 조율이 끝날 때까지'}
  if(live){
+  const state=recentState()
+  if(state)return receipt(state,back)
   modal('상담 신청','접수 가능 여부를 확인하고 있습니다.','<p id="pending">잠시만 기다려 주세요.</p>')
   const pending=$('pending')
   try{
    const response=await fetch(endpoint,{cache:'no-store',signal:AbortSignal.timeout(8000)})
    config=await response.json()
-   if(config.version!==3||!config.siteKey||!config.retention||!response.ok)throw Error()
+   if(config.version!==4||!config.siteKey||!config.retention||!response.ok)throw Error()
   }catch{
-   if(pending.isConnected){modal('상담 신청','지금은 온라인 접수가 어렵습니다.','<p>접수된 내용은 없습니다. 사무실 연락처는 kim@klawoffice.kr입니다.</p>'+end);goBack()}
+   if(d.open&&pending.isConnected){modal('상담 신청','지금은 온라인 접수가 어렵습니다.','<p>새 신청을 보내지 않았습니다. '+office+'로 문의해 주세요.</p>'+end);goBack()}
    return
   }
-  if(!pending.isConnected)return
+  if(!d.open||!pending.isConnected)return
  }
  modal('상담 신청','연락받을 시간을 알려 주세요.',`${live?'':'<div class="note">접수 체험용입니다. 가상 번호로만 진행하며 실제로 전송되지 않습니다.</div>'}
  <label>연락받을 휴대전화 번호<input type="tel" id="phone" maxlength="13" ${live?'autocomplete="tel" placeholder="010-0000-0000"':'readonly value="010-0000-0000"'}></label>
  <label>희망일 · 한국 시간<input type="date" id="day" min="${today()}" value="${today()}"></label>
  <label>통화 가능 시간<span class="pick"><select id="period"><option>시간 협의</option><option>오전</option><option>오후</option></select></span></label>
  <small>전화번호와 희망 일시, 동의 기록을 사무실에 전달합니다. 자가진단 답변은 포함하지 않습니다. 상담 시간은 회신 후 확정됩니다.</small>
- <details><summary>개인정보 수집·이용 안내</summary><p>김동현 변호사 법률사무소는 상담 연락 및 일정 조율을 위해 휴대전화 번호와 희망 일시를 사용합니다.</p><p id="retention"></p><p>동의를 거부할 수 있으며, 거부할 경우 이 양식으로 연락을 신청할 수 없습니다.</p></details>
+ <details><summary>개인정보 수집·이용 안내</summary><p>김동현 변호사 법률사무소는 상담 연락 및 일정 조율을 위해 휴대전화 번호와 희망 일시를 사용합니다.</p><p id="retention"></p>
+ <p>중복 발송을 막기 위해 서버에는 임의로 만든 신청 번호와 처리 상태, 만료 시각만 별도로 기록합니다. 30분 뒤 만료되며 이후 보안 확인을 통과한 다음 신청 때 삭제됩니다. 이 탭에는 처리 상태와 만료 시각만 기록해 30분간 확인할 수 있습니다.</p>
+ <p>동의를 거부할 수 있으며, 거부할 경우 이 양식으로 연락을 신청할 수 없습니다.</p></details>
  <label class="check"><input id="consent" type="checkbox">상담 연락을 위한 개인정보 수집·이용에 동의합니다.</label>
  <details><summary>메일 발송을 위한 국외 이전 안내</summary><p>신청 시 휴대전화 번호, 희망 일시와 동의 기록을 이메일 전송을 위해 Cloudflare, Inc. (미국, legal@cloudflare.com)에 네트워크로 전송합니다. 처리 기간은 메일 전송 및 관련 보안 처리에 필요한 기간입니다. 동의를 거부하려면 체크하지 마세요. 이 경우 양식 대신 kim@klawoffice.kr로 문의할 수 있습니다.</p></details>
  <label class="check"><input id="overseas" type="checkbox">메일 발송을 위한 개인정보 국외 이전에 동의합니다.</label>
@@ -174,7 +261,7 @@ async function booking(back){
  goBack()
  $('retention').textContent='보유·이용 기간 · '+config.retention
  const container=$('verify'),err=$('err'),send=$('request')
- let token=''
+ let token='',sending=false
  if(live){
   try{
    send.disabled=true
@@ -182,33 +269,54 @@ async function booking(back){
    if(!loader)loader=new Promise((resolve,reject)=>{const s=document.createElement('script');s.onload=resolve;s.onerror=reject;s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';document.head.append(s)})
    await loader
    if(!container.isConnected)return
-   widget=window.turnstile.render(container,{sitekey:config.siteKey,action:'callback',size:'flexible',callback:t=>{token=t;send.disabled=false;if(err.textContent==='보안 확인 중입니다.')err.textContent=''},'expired-callback':()=>{token='';send.disabled=true},'error-callback':()=>{token='';send.disabled=true;err.textContent='보안 확인에 실패했습니다. 다시 열거나 kim@klawoffice.kr로 문의해 주세요.'}})
+   widget=window.turnstile.render(container,{sitekey:config.siteKey,action:'callback',size:'flexible',
+    callback:t=>{if(!sending){token=t;send.disabled=false;if(err.textContent==='보안 확인 중입니다.')err.textContent=''}},
+    'expired-callback':()=>{if(!sending){token='';send.disabled=true}},
+    'error-callback':()=>{if(!sending){token='';send.disabled=true;err.textContent='보안 확인에 실패했습니다. 다시 열거나 kim@klawoffice.kr로 문의해 주세요.'}}})
   }catch{loader=null;err.textContent='자동 접수 방지 확인을 불러오지 못했습니다. 새로고침해 주세요.';return}
  }
  send.onclick=async()=>{
+  if(sending)return
   const phone=$('phone').value.replace(/[- ]/g,''),day=$('day').value,period=$('period').value
   if(!/^010\d{8}$/.test(phone)||live&&phone==='01000000000'){err.textContent='휴대전화 번호를 확인하세요.';return}
   if(!/^\d{4}-\d\d-\d\d$/.test(day)||day<today()||!$('day').checkValidity()){err.textContent='오늘 또는 이후 날짜를 선택하세요.';return}
   if(!$('consent').checked){err.textContent='연락을 원하시면 수집·이용 안내를 확인하고 동의를 선택해 주세요.';return}
   if(!$('overseas').checked){err.textContent='국외 이전 안내를 확인해 주세요. 동의하지 않으시면 이메일로 문의하실 수 있습니다.';return}
   if(live&&!token){err.textContent='자동 접수 방지 확인을 마쳐 주세요.';return}
+  const when='희망 일시　'+day+' · '+period
   if(live){
-   let detail='NETWORK'
-   send.disabled=true;err.textContent='신청 내용을 전송하고 있습니다.'
-   try{
-    const response=await fetch(endpoint,{method:'POST',referrerPolicy:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone,day,period,consent:true,overseas:true,token}),signal:AbortSignal.timeout(24000)})
-    detail='HTTP-'+response.status+(response.headers.get('content-type')?.includes('json')?'-JSON':'-OTHER')
-    const result=await response.json()
-    if(/^[A-Z0-9-]{1,32}$/.test(result.code||''))detail=result.code
-    if(!response.ok||!result.accepted)throw Error()
-   }catch{
-    if(container.isConnected){token='';err.textContent=(detail.startsWith('VERIFY')?'보안 확인이 만료되었거나 완료되지 않았습니다. 확인 후 다시 시도해 주세요.':detail==='MAIL-REDIRECT'||/^MAIL-4\d\d-/.test(detail)?'신청을 전송하지 못했습니다. kim@klawoffice.kr로 문의해 주세요.':detail==='ORIGIN'||detail.startsWith('HTTP-400')?'신청이 접수되지 않았습니다. 입력 내용을 확인하고 다시 시도해 주세요.':'발송 여부를 확인하지 못했습니다. 중복 신청 전 사무실에 확인해 주세요.')+' ('+detail+')';send.disabled=true;window.turnstile.reset(widget)}
+   const state=recentState()
+   if(state)return receipt(state,back)
+   if(!crypto.randomUUID||!remember('pending')){
+    remember(null)
+    err.textContent='이 브라우저에서는 중복 신청을 방지할 수 없어 전송하지 않았습니다. kim@klawoffice.kr로 문의해 주세요.'
     return
    }
-   if(!container.isConnected)return
+   sending=true
+   const fields=b.querySelectorAll('input,select,button')
+   fields.forEach(field=>field.disabled=true)
+   err.textContent='신청 내용을 전송하고 있습니다.'
+   pendingRequest=sendRequest({phone,day,period,consent:true,overseas:true,token,requestId:crypto.randomUUID()})
+   const result=await pendingRequest
+   pendingRequest=null
+   remember(result.state==='rejected'?null:result.state)
+   if(!container.isConnected||!d.open)return
+   if(result.state==='rejected'){
+    sending=false
+    token=''
+    fields.forEach(field=>field.disabled=false)
+    send.disabled=true
+    err.textContent=result.code.startsWith('VERIFY-')?
+     '보안 확인을 마치고 다시 시도해 주세요.':
+     '신청을 전송하지 못했습니다. 다시 시도하거나 kim@klawoffice.kr로 문의해 주세요.'
+    window.turnstile.reset(widget)
+    return
+   }
    clearWidget()
+   return receipt(result.state,back,result.replayed?'':when)
   }
-  modal('상담 신청',live?'상담 신청을 보냈습니다.':'가상 접수를 마쳤습니다.',`<div class="note">희망 일시　${day} · ${period}</div><p>${live?'예약은 사무실과 통화 후 확정됩니다.':'사무실에 전달된 정보는 없습니다. 실제 서비스에서는 사무실이 희망 시간을 확인한 뒤 전화로 일정을 조율합니다.'}</p>`+group(button('finish','확인'),end))
+  modal('상담 신청','가상 접수를 마쳤습니다.','<div class="note" id="requestedTime"></div><p>사무실에 전달된 정보는 없습니다. 실제 서비스에서는 사무실이 희망 시간을 확인한 뒤 전화로 일정을 조율합니다.</p>'+group(button('finish','확인'),end))
+  $('requestedTime').textContent=when
   on('finish',()=>d.close());goBack()
  }
 }

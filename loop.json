@@ -1,0 +1,144 @@
+{
+  "scope": "product",
+  "change": "klaw-site-20261217",
+  "risk": "high",
+  "sources": [
+    "_worker.js",
+    "_headers",
+    "robots.txt",
+    "sitemap.xml",
+    "llms.txt",
+    "assets",
+    "recovery",
+    "ko",
+    "legal-guides",
+    "practice-areas",
+    "privacy",
+    "index.html",
+    "index.md",
+    "guide-contract-disputes.html",
+    "guide-contract-disputes.md",
+    "guide-criminal-complaint.html",
+    "guide-criminal-complaint.md",
+    "guide-divorce.html",
+    "guide-divorce.md",
+    "guide-police.html",
+    "guide-police.md",
+    "guide-rent.html",
+    "guide-rent.md",
+    "guide-victim.html",
+    "guide-victim.md",
+    "guide-visa-overstay.html",
+    "guide-visa-overstay.md",
+    "guide-workplace.html",
+    "guide-workplace.md"
+  ],
+  "protect": [
+    "tests",
+    "AGENTS.md",
+    "PROJECT.md",
+    ".github",
+    ".gitignore"
+  ],
+  "topics": [
+    "화면과 탐색",
+    "공개 콘텐츠와 검색 정보",
+    "상담 처리와 개인정보"
+  ],
+  "criteria": [
+    {
+      "id": "AC-01",
+      "expect": "한영 안내, 첫 문제 선택, 문의 및 업무 분야 진입",
+      "checks": [
+        "public",
+        "browser"
+      ]
+    },
+    {
+      "id": "AC-02",
+      "expect": "좁은 화면, 상단 브랜드와 탐색 메뉴",
+      "checks": [
+        "browser"
+      ]
+    },
+    {
+      "id": "AC-03",
+      "expect": "검색 허용 경로, 출처, 수정일, 응답과 캐시",
+      "checks": [
+        "public",
+        "sync",
+        "routes"
+      ]
+    },
+    {
+      "id": "AC-04",
+      "expect": "거절, 동시 요청, 응답 유실과 화면 복구",
+      "checks": [
+        "intake",
+        "browser"
+      ]
+    },
+    {
+      "id": "AC-05",
+      "expect": "동의와 정보 분리, 비공개 시험 경로",
+      "checks": [
+        "intake",
+        "routes",
+        "browser"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "sync",
+      "argv": [
+        "{python}",
+        "-B",
+        "tests/sync.py"
+      ],
+      "success": "LOOP_OK SYNC",
+      "timeout": 30
+    },
+    {
+      "id": "public",
+      "argv": [
+        "{python}",
+        "-B",
+        "tests/public.py"
+      ],
+      "success": "LOOP_OK PUBLIC",
+      "timeout": 30
+    },
+    {
+      "id": "routes",
+      "argv": [
+        "node",
+        "tests/routes.mjs"
+      ],
+      "success": "LOOP_OK ROUTES",
+      "timeout": 30
+    },
+    {
+      "id": "intake",
+      "argv": [
+        "node",
+        "tests/intake.mjs"
+      ],
+      "success": "LOOP_OK INTAKE",
+      "timeout": 30
+    },
+    {
+      "id": "browser",
+      "argv": [
+        "node",
+        "tests/browser/run.mjs"
+      ],
+      "success": "LOOP_OK BROWSER",
+      "timeout": 240
+    }
+  ],
+  "limits": [
+    "가상 인증·메일과 메모리 SQLite 사용",
+    "Chrome 화면 크기 검사, 실기기·법률 전수 검토·운영 결과 제외"
+  ]
+}

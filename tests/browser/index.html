@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K LAW OFFICE · 브라우저 점검</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{max-width:1560px;margin:auto;padding:16px;background:#edf2f5;color:#17344a;font:15px/1.5 system-ui,sans-serif;word-break:keep-all}
+header,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+header strong{margin-right:auto}
+button{background:white;border:1px solid #99aebe;color:inherit;padding:6px 11px;font:inherit;border-radius:5px;cursor:pointer}
+button[aria-pressed=true],#run{background:#103a4b;color:white;border-color:#103a4b}
+button:disabled{opacity:.55;cursor:wait}
+button:focus-visible{outline:3px solid #1659b0;outline-offset:2px}
+#result{white-space:pre-wrap;max-height:26vh;overflow:auto;color:#225e46;font-weight:650;margin-bottom:8px}
+#result[data-state=fail]{color:#943b14}
+#stage{position:relative;display:grid;place-items:center;overflow:hidden;background:#dce6ed;height:calc(100vh - 175px);min-height:420px}
+iframe{position:absolute;border:0;background:white;box-shadow:0 8px 24px #102b4020}
+#size{font-variant-numeric:tabular-nums}
+</style>
+<script defer src="/check.js"></script>
+</head>
+<body>
+<header>
+<strong>K LAW OFFICE · 격리 시험</strong>
+<button data-to="/?home">EN</button><button data-to="/ko/">한국어</button>
+<button data-to="/ko/legal-guides/">가이드</button><button data-to="/ko/guide-police">경찰 안내</button>
+<button data-to="/ko/privacy/">방침</button><button data-to="/recovery/">센터</button>
+<button id="run" disabled>전체 검사</button>
+</header>
+<nav aria-label="표시 영역">
+<button data-width="320">320</button><button data-width="390">390</button>
+<button data-width="768">768</button><button data-width="1040">1040</button>
+<button data-width="1041">1041</button><button data-width="1366">1366</button>
+<button data-width="1440">1440</button><output id="size"></output>
+</nav>
+<div role="status" id="result" data-state="idle">가상 자료와 모의 메일 전용입니다. 실제 연락처를 입력하지 마세요.</div>
+<div id="stage"><iframe title="크기별 시험 화면" width="390" height="844"></iframe></div>
+</body>
+</html>

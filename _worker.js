@@ -146,10 +146,52 @@ export default {
 
 const host='klawoffice.kr',to='kim@klawoffice.kr'
 const reply=(status,v={accepted:false})=>Response.json(v,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}})
+const fail=(code,status=424)=>reply(status,{accepted:false,code})
+const requestLifetime=30*60*1000
+
+// Claim before sending. An unresolved reservation must never trigger another mail.
+async function reserveCallback(db,id){
+ const now=Date.now()
+ await db.prepare('DELETE FROM callback_requests WHERE expires_at <= ?').bind(now).run()
+ const result=await db.prepare(
+  "INSERT INTO callback_requests(request_id,state,expires_at) VALUES (?, 'pending', ?) ON CONFLICT(request_id) DO NOTHING"
+ ).bind(id,now+requestLifetime).run()
+ if(result.meta.changes===1)return null
+ const previous=await db.prepare('SELECT state FROM callback_requests WHERE request_id = ?').bind(id).first()
+ if(previous?.state==='accepted')return reply(200,{accepted:true,replayed:true})
+ if(previous?.state==='rejected')return fail('MAIL-REJECTED',409)
+ return fail(previous?.state==='pending'?'PENDING':'UNCERTAIN',409)
+}
+
+async function sendCallback(env,{phone,day,period}){
+ const mail=await fetch('https://api.cloudflare.com/client/v4/accounts/'+env.CF_ACCOUNT_ID+'/email/sending/send',{
+  method:'POST',redirect:'manual',
+  headers:{Authorization:'Bearer '+env.EMAIL_TOKEN,'Content-Type':'application/json'},
+  body:JSON.stringify({
+   to,from:env.MAIL_FROM,subject:'상담 연락 요청',
+   text:['연락처 '+phone,'희망일 '+day+' '+period+' (한국 시간)','연락 및 국외 이전 동의 확인 '+new Date().toISOString(),'보유 안내 연락 및 상담 일정 조율이 끝날 때까지'].join('\n')
+  }),
+  signal:AbortSignal.timeout(9000)
+ })
+ if(mail.status>=300&&mail.status<400)return {state:'uncertain',code:'MAIL-REDIRECT'}
+ const res=await mail.json()
+ const queued=['delivered','queued'].some(k=>Array.isArray(res.result?.[k])&&res.result[k].includes(to))
+ if(mail.ok&&res.success===true&&queued)return {state:'accepted'}
+ const rejected=mail.status>=400&&mail.status<500&&mail.status!==408&&res.success===false&&!queued
+ return {state:rejected?'rejected':'uncertain',code:'MAIL-'+mail.status+'-'+(Number(res.errors?.[0]?.code)||0)}
+}
+
 async function handleCallback({request,env}){
  const origin='https://'+host
  if(new URL(request.url).origin!==origin||env.CONTACT_ENABLED!=='yes'||!['EMAIL_TOKEN','CF_ACCOUNT_ID','MAIL_FROM','TURNSTILE_KEY','TURNSTILE_SECRET'].every(k=>env[k])||!/^[-a-zA-Z0-9._]+@([a-zA-Z0-9-]+\.)*klawoffice\.kr$/.test(env.MAIL_FROM)||!/^[a-f0-9]{32}$/.test(env.CF_ACCOUNT_ID))return reply(503)
- if(request.method==='GET')return reply(200,{siteKey:env.TURNSTILE_KEY,version:3,retention:"연락 및 상담 일정 조율이 끝날 때까지"})
+ const db=env.CONTACT_DB
+ if(!db?.prepare)return fail('STORAGE',503)
+ if(request.method==='GET'){
+  try{
+   await db.prepare('SELECT state,expires_at FROM callback_requests WHERE request_id = ?').bind('').first()
+  }catch{return fail('STORAGE',503)}
+  return reply(200,{siteKey:env.TURNSTILE_KEY,version:4,retention:"연락 및 상담 일정 조율이 끝날 때까지"})
+ }
  if(request.method!=='POST')return reply(405)
  if(request.headers.get('Origin')!==origin)return reply(403,{accepted:false,code:'ORIGIN'})
  if(!/^application\/json(?:;|$)/i.test(request.headers.get('Content-Type')||'')||Number(request.headers.get('Content-Length'))>4096)return reply(400)
@@ -160,22 +202,29 @@ async function handleCallback({request,env}){
   const bytes=new Uint8Array(size);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length}
   data=JSON.parse(new TextDecoder().decode(bytes))
  }catch{return reply(400)}
- if(!data||Object.keys(data).sort().join()!=='consent,day,overseas,period,phone,token')return reply(400)
- const {phone,day,period,consent,token}=data
+ if(!data||Object.keys(data).sort().join()!=='consent,day,overseas,period,phone,requestId,token')return reply(400)
+ const {phone,day,period,consent,token,requestId}=data
+ if(typeof requestId!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(requestId))return reply(400)
  if(typeof phone!=='string'||!/^010\d{8}$/.test(phone)||phone==='01000000000'||!['오전','오후','시간 협의'].includes(period)||consent!==true||data.overseas!==true||typeof token!=='string'||!token||token.length>2048)return reply(400)
  if(typeof day!=='string'||!/^20\d\d-\d\d-\d\d$/.test(day)||!Number.isFinite(Date.parse(day))||!new Date(day).toISOString().startsWith(day)||day<new Date(Date.now()+32400000).toISOString().slice(0,10))return reply(400)
- let stage='VERIFY'
- const fail=(code,status=424)=>reply(status,{accepted:false,code})
  try{
   const check=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',body:new URLSearchParams({secret:env.TURNSTILE_SECRET,response:token}),signal:AbortSignal.timeout(8000)})
   const v=await check.json()
   if(!check.ok||v.success!==true||v.hostname!==host||v.action!=='callback')return fail('VERIFY-'+(v['error-codes']?.includes('timeout-or-duplicate')?'EXPIRED':v.success?'SITE':'INVALID'),403)
-  stage='MAIL'
-  const mail=await fetch('https://api.cloudflare.com/client/v4/accounts/'+env.CF_ACCOUNT_ID+'/email/sending/send',{method:'POST',redirect:'manual',headers:{Authorization:'Bearer '+env.EMAIL_TOKEN,'Content-Type':'application/json'},body:JSON.stringify({to,from:env.MAIL_FROM,subject:'상담 연락 요청',text:['연락처 '+phone,'희망일 '+day+' '+period+' (한국 시간)','연락 및 국외 이전 동의 확인 '+new Date().toISOString(),'보유 안내 '+"연락 및 상담 일정 조율이 끝날 때까지"].join('\n')}),signal:AbortSignal.timeout(9000)})
-  if(mail.status>=300&&mail.status<400)return fail('MAIL-REDIRECT')
-  stage='MAIL-'+mail.status
-  const res=await mail.json()
-  if(!mail.ok||res.success!==true||!['delivered','queued'].some(k=>Array.isArray(res.result?.[k])&&res.result[k].includes(to)))return fail(stage+"-"+(Number(res.errors?.[0]?.code)||0))
-  return reply(200,{accepted:true})
- }catch(error){return fail(stage+(error?.name==='TimeoutError'?'-TIMEOUT':error?.name==='TypeError'?'-REQUEST':'-RESPONSE'))}
+ }catch{return fail('VERIFY-REQUEST')}
+ try{
+  const replay=await reserveCallback(db,requestId)
+  if(replay)return replay
+ }catch{return fail('STORAGE',503)}
+ let result
+ try{result=await sendCallback(env,data)}
+ catch(e){result={state:'uncertain',code:e?.name==='TimeoutError'?'MAIL-TIMEOUT':'MAIL-REQUEST'}}
+ try{
+  const update=await db.prepare(
+   "UPDATE callback_requests SET state = ? WHERE request_id = ? AND state = 'pending'"
+  ).bind(result.state,requestId).run()
+  if(update.meta.changes!==1)return fail('UNCERTAIN',503)
+ }catch{return fail('UNCERTAIN',503)}
+ if(result.state==='accepted')return reply(200,{accepted:true})
+ return reply(424,{accepted:false,code:result.code,rejected:result.state==='rejected'})
 }
