@@ -4,8 +4,9 @@ description: "Key issues and procedures under Korean law for contract performanc
 language: "en"
 canonical_url: "https://klawoffice.kr/guide-contract-disputes"
 alternate_language_url: "https://klawoffice.kr/ko/guide-contract-disputes"
+alternate_language_url_ja: "https://klawoffice.kr/ja/guide-contract-disputes"
 publisher: "K LAW OFFICE"
-date_modified: "2026-08-10"
+date_modified: "2026-12-17"
 ---
 
 Legal Guide · Civil
@@ -25,6 +26,12 @@ The starting point is not simply whether an amount remains unpaid. The contract,
 -   **Changes to the agreement:** Review amendments, purchase orders, specifications, messages, and the parties' course of dealing. An agreement may not be contained in a single signed document.
 -   **Performance and alleged breach:** Separate what was performed, delayed, rejected, or left incomplete, and check whether notice, inspection, acceptance, or a cure period was required.
 -   **Dispute-resolution terms:** Check governing-law, jurisdiction, arbitration, notice, and termination clauses before selecting a procedure.
+
+## Which Korean documents help explain an unpaid invoice?
+
+An order form (발주서) may show what the buyer requested. A delivery note (납품서) records what was supplied. An inspection record (검수서) may show which items the buyer accepted. Match each disputed item to the relevant entry and keep the original Korean wording alongside any translation.
+
+If your buyer accepts part of the invoice, note the amount and the proposed payment date. Tell your lawyer whether another shipment is due before that date.
 
 ## Claims and Responses That May Be Considered
 
@@ -97,13 +104,15 @@ This guide references the following official sources. The applicable rule and pr
 -   [Arbitration Act — official current text](https://www.law.go.kr/법령/중재법)
 -   [Supreme Court of Korea — electronic litigation information](https://jifi.scourt.go.kr/judiciary/information/etrial/index.html)
 
-### Need Assistance?
+### Your first email
 
-If performance has stopped, payment remains outstanding, or a deadline is approaching, an early review of the contract and evidence can help identify the available options.
+Tell us what was promised, where performance was due and which part of the invoice is disputed. Mention any deadline for a reply.
 
-[Email K Law Office](mailto:kim@klawoffice.kr?subject=Inquiry%20-%20Contract%20and%20Payment%20Dispute)
+[Civil litigation](/practice-areas/#civil-litigation) · [About Donghyun Kim](/?lang=en#profile)
 
-All inquiries are handled with discretion.
+[Email K LAW OFFICE](mailto:kim@klawoffice.kr?subject=K%20LAW%20OFFICE%20inquiry) · kim@klawoffice.kr
+
+You can write in English. Please leave out ID numbers and attachments.
 
 ### Related Guides
 
@@ -116,5 +125,5 @@ This guide is for general informational purposes only and does not constitute le
 ---
 
 Source and current version: [K LAW OFFICE](https://klawoffice.kr/guide-contract-disputes)
-Alternate language: [한국어](https://klawoffice.kr/ko/guide-contract-disputes)
+Alternate language: [한국어](https://klawoffice.kr/ko/guide-contract-disputes) · [日本語](https://klawoffice.kr/ja/guide-contract-disputes)
 This page provides general information only and is not legal advice. Visit the canonical page above for the current version and case-specific review.

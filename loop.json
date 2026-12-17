@@ -1,6 +1,6 @@
 {
   "scope": "product",
-  "change": "klaw-site-20261217",
+  "change": "klaw-languages-20261217",
   "risk": "high",
   "sources": [
     "_worker.js",
@@ -11,6 +11,7 @@
     "assets",
     "recovery",
     "ko",
+    "ja",
     "legal-guides",
     "practice-areas",
     "privacy",
@@ -48,7 +49,7 @@
   "criteria": [
     {
       "id": "AC-01",
-      "expect": "한영 안내, 첫 문제 선택, 문의 및 업무 분야 진입",
+      "expect": "한·영·일 안내, 첫 문제 선택, 문의 및 업무 분야 진입",
       "checks": [
         "public",
         "browser"
@@ -86,6 +87,15 @@
         "routes",
         "browser"
       ]
+    },
+    {
+      "id": "AC-06",
+      "expect": "대표 주소 첫 언어와 저장된 선택 우선, 명시적 영문 홈 및 개별 문서 언어 유지",
+      "checks": [
+        "language",
+        "public",
+        "browser"
+      ]
     }
   ],
   "checks": [
@@ -116,6 +126,15 @@
         "tests/routes.mjs"
       ],
       "success": "LOOP_OK ROUTES",
+      "timeout": 30
+    },
+    {
+      "id": "language",
+      "argv": [
+        "node",
+        "tests/language.mjs"
+      ],
+      "success": "LOOP_OK LANGUAGE",
       "timeout": 30
     },
     {

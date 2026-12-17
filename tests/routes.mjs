@@ -4,7 +4,7 @@ import worker from '../_worker.js'
 import { get, base } from './fixture.mjs'
 
 const guides = ['police','victim','criminal-complaint','workplace','divorce','rent','visa-overstay','contract-disputes']
-const pages = ['', '/ko'].flatMap(prefix =>
+const pages = ['', '/ko', '/ja'].flatMap(prefix =>
   ['/', '/practice-areas/', '/legal-guides/', '/privacy/', ...guides.map(slug => '/guide-' + slug)]
     .map(p => prefix + p))
 let count = 0
@@ -35,10 +35,10 @@ for (const page of pages) {
     count++
   }
 }
-assert.equal(count, 96)
+assert.equal(count, 144)
 const backend = { ASSETS: {fetch: async () => new Response('static asset')} }
 const serve = path => worker.fetch(new Request(base+path), backend)
-for (const lang of ['', '/ko']) {
+for (const lang of ['', '/ko', '/ja']) {
   for (const suffix of ['', '/index.html']) {
     const res = await serve(lang + '/privacy' + suffix)
     assert.equal(res.headers.get('x-robots-tag'), 'noindex, follow')
@@ -46,10 +46,10 @@ for (const lang of ['', '/ko']) {
   }
 }
 for (const path of ['/tests/requests.sql', '/tests/browser/index.html', '/AGENTS.md', '/PROJECT.md',
-  '/loop.json', '/loop.py', '/.git/config', '/_worker.js','/.github/workflows/quality.yml']) {
+  '/tests/language.mjs','/loop.json', '/loop.py', '/.git/config', '/_worker.js','/.github/workflows/quality.yml']) {
   assert.equal((await serve(path)).status, 404, path)
 }
-for (const url of ['/assets/site-typography.css','/assets/home.css','/recovery/main.js','/recovery/style.css']) {
+for (const url of ['/assets/site-typography.css','/assets/home.css','/assets/language.js','/recovery/main.js','/recovery/style.css']) {
   const res = await serve(url)
   assert.equal(res.status, 200)
   assert.doesNotMatch(res.headers.get('cache-control') ?? '', /immutable/)

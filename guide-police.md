@@ -4,6 +4,7 @@ description: "What foreigners should know when contacted by Korean police, inclu
 language: "en"
 canonical_url: "https://klawoffice.kr/guide-police"
 alternate_language_url: "https://klawoffice.kr/ko/guide-police"
+alternate_language_url_ja: "https://klawoffice.kr/ja/guide-police"
 publisher: "K LAW OFFICE"
 date_modified: "2026-12-17"
 ---
@@ -19,6 +20,12 @@ Presented by K LAW OFFICE
 ## Does a call from the police mean I am a suspect?
 
 A call from the police alone does not mean you are a suspect. The police may be contacting you as a witness, complainant, or victim. Ask why they are calling and in what capacity they want to speak with you.
+
+## How can I ask about my role and request an interpreter?
+
+You can ask “어떤 신분으로 출석해야 하나요?” (In what capacity am I being asked to attend?). If you need an interpreter, say “조사 때 통역이 필요합니다” and name the language. Confirm the arrangements with the officer before the interview.
+
+Write down the station, the officer’s name and the appointment date. If the officer uses 피의자 (suspect) or 참고인 (a person asked to provide information), keep that wording in your notes.
 
 ## What happens after the initial investigation?
 
@@ -69,13 +76,15 @@ This guide references the following official sources. The applicable rights depe
 -   [Criminal Procedure Act — arrest, detention, questioning, and case disposition](https://www.law.go.kr/법령/형사소송법)
 -   [Korean National Police Agency Criminal Investigation Rule](https://www.law.go.kr/행정규칙/\(경찰청\)범죄수사규칙)
 
-### Need Assistance?
+### Your first email
 
-If you have been contacted by Korean police or are facing an investigation, early legal advice can help you understand your procedural status and available rights before responding.
+Which station contacted you, and when are you expected to attend? Tell us if you need an interpreter, even if you are unsure why you were called.
 
-[Email K Law Office](mailto:kim@klawoffice.kr?subject=Inquiry%20-%20Police%20Investigation)
+[Criminal matters](/practice-areas/#criminal-matters) · [About Donghyun Kim](/?lang=en#profile)
 
-All inquiries are handled with discretion. If urgent, state this clearly in the subject line.
+[Email K LAW OFFICE](mailto:kim@klawoffice.kr?subject=K%20LAW%20OFFICE%20inquiry) · kim@klawoffice.kr
+
+You can write in English. Please leave out ID numbers and attachments.
 
 ### Related Guides
 
@@ -88,5 +97,5 @@ This guide is for general informational purposes only and does not constitute le
 ---
 
 Source and current version: [K LAW OFFICE](https://klawoffice.kr/guide-police)
-Alternate language: [한국어](https://klawoffice.kr/ko/guide-police)
+Alternate language: [한국어](https://klawoffice.kr/ko/guide-police) · [日本語](https://klawoffice.kr/ja/guide-police)
 This page provides general information only and is not legal advice. Visit the canonical page above for the current version and case-specific review.

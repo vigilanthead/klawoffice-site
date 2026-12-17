@@ -4,6 +4,7 @@ description: "K LAW OFFICE provides legal counsel and representation in Korea fo
 language: "en"
 canonical_url: "https://klawoffice.kr/"
 alternate_language_url: "https://klawoffice.kr/ko/"
+alternate_language_url_ja: "https://klawoffice.kr/ja/"
 publisher: "K LAW OFFICE"
 date_modified: "2026-12-17"
 ---
@@ -12,7 +13,7 @@ K LAW OFFICE · Seoul, Republic of Korea
 
 # Civil & Criminal Litigation · Dispute Resolution
 
-Korean legal counsel and representation for individuals and businesses in civil and criminal matters and dispute resolution. English support is available for cross-border matters.
+We advise individuals and businesses on civil and criminal matters in Korea. If you have received a notice in Korean, you can contact us in English.
 
 [Explore legal guides](/legal-guides/) [Email us](mailto:kim@klawoffice.kr?subject=K%20LAW%20OFFICE%20inquiry)
 
@@ -35,7 +36,9 @@ K LAW OFFICE
 ## Clear analysis.<br>
 Practical direction.
 
-K LAW OFFICE helps clients understand the Korean legal process, assess realistic options, and move a matter toward resolution. We handle civil and criminal proceedings together with negotiation, court-connected mediation, and settlement where appropriate.
+A Korean police station calls while you are preparing to leave the country. What should you ask? Start with the reason for the call, your role in the case and the requested date. If you need an interpreter or cannot attend on that date, raise this with the officer early.
+
+[What to ask when the police call](/guide-police)
 
 ### How we work
 
@@ -122,7 +125,7 @@ Contact
 
 ## Tell us what happened.
 
-Please include a short description of the matter, the relevant timeline, any urgent deadline, and your preferred language. If documents have already been served or an interview is scheduled, identify the date clearly.
+You can write in English. If you received a notice in Korean, copy the heading and tell us who sent it, when you received it and when a response is due. Leave out ID numbers and attachments in your first email.
 
 ### Email
 
@@ -147,5 +150,5 @@ K LAW OFFICE Civil & Criminal Litigation · Dispute Resolution
 ---
 
 Source and current version: [K LAW OFFICE](https://klawoffice.kr/)
-Alternate language: [한국어](https://klawoffice.kr/ko/)
+Alternate language: [한국어](https://klawoffice.kr/ko/) · [日本語](https://klawoffice.kr/ja/)
 This page provides general information only and is not legal advice. Visit the canonical page above for the current version and case-specific review.

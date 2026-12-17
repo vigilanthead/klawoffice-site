@@ -31,7 +31,7 @@ const server = createServer(async (req, res) => {
     res.end(content)
   }
 
-  const {pathname:path, searchParams} = new URL(req.url, 'http://test.invalid')
+  const {pathname:path, search, searchParams} = new URL(req.url, 'http://test.invalid')
   try {
     if (await recordRun(req, res)) return
     if (path === '/api/recovery-contact' && req.method === 'POST') {
@@ -47,7 +47,8 @@ const server = createServer(async (req, res) => {
       return respond(await response.text(), 'application/json', response.status)
     }
     if (req.method !== 'GET') return respond('method', 'text/plain', 405)
-    if (path === '/' && !searchParams.has('home')) return respond(read('index.html'), 'text/html')
+    if (path === '/' && !search && req.headers['sec-fetch-dest'] !== 'iframe')
+      return respond(read('index.html'), 'text/html')
     if (path === '/check.js') return respond(read('check.js'), 'text/javascript')
     if (path === '/test-widget.js') return respond(widget, 'text/javascript')
     if (path === '/counts') {
@@ -75,8 +76,24 @@ const server = createServer(async (req, res) => {
         .replace('https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit', '/test-widget.js')
       return respond(source, 'text/javascript')
     }
-    const response = await get(path.replace(/^\/fixture\//, '/recovery/'), 'text/html')
-    respond(Buffer.from(await response.arrayBuffer()), response.headers.get('Content-Type').split(';')[0], response.status)
+    // /?home pins the English snapshot. Other home requests go through the
+    // production language selector with this browser's actual preferences.
+    const negotiate = path === '/' && !searchParams.has('home')
+    const headers = {}
+    if (negotiate) {
+      for (const key of ['accept-language', 'cookie']) {
+        if (req.headers[key]) headers[key] = req.headers[key]
+      }
+    }
+    const url = negotiate ? path + search : path.replace(/^\/fixture\//, '/recovery/')
+    const response = await get(url, 'text/html', 'GET', headers)
+    const location = response.headers.get('Location')
+    if (location) {
+      if (!/^\/(?![\/\\])/.test(location)) return respond('Expected a local redirect', 'text/plain', 500)
+      res.setHeader('Location', location)
+    }
+    const type = response.headers.get('Content-Type')?.split(';')[0]
+    respond(Buffer.from(await response.arrayBuffer()), type, response.status)
   } catch {
     respond('Local test fixture failed', 'text/plain', 500)
   }

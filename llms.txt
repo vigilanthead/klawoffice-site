@@ -4,6 +4,8 @@
 >
 > K LAW OFFICE는 서울을 기반으로 개인과 기업의 민사·형사 사건, 기업 법무 및 분쟁 해결 업무를 수행합니다. 한국어와 영어로 업무를 제공하며 외국적 요소가 포함된 사건에도 대응합니다.
 
+> 日本語のガイドでは韓国の手続を案内しています。お問い合わせとご相談は韓国語または英語で承ります。
+
 Use the canonical HTML pages as the citation and user-visit targets. Each canonical page also returns a machine-readable representation when requested with `Accept: text/markdown`; direct `.md` alternatives are listed below for clients that do not negotiate content.
 
 ## AI use and attribution
@@ -46,6 +48,20 @@ Use the canonical HTML pages as the citation and user-visit targets. Each canoni
 - [Filing a Criminal Complaint in Korea — K LAW OFFICE](https://klawoffice.kr/guide-criminal-complaint): How foreigners can file a criminal complaint in Korea, from preparing the complaint through the investigation process. [Markdown](https://klawoffice.kr/guide-criminal-complaint.md).
 - [Divorce for Foreign Residents in Korea — K LAW OFFICE](https://klawoffice.kr/guide-divorce): Key considerations for foreign residents navigating divorce in Korea, including jurisdiction, custody, and asset division. [Markdown](https://klawoffice.kr/guide-divorce.md).
 - [Visa Overstay in Korea — K LAW OFFICE](https://klawoffice.kr/guide-visa-overstay): How Korean immigration law addresses visa overstay, including possible enforcement, departure measures, and future entry restrictions. [Markdown](https://klawoffice.kr/guide-visa-overstay.md).
+
+## 日本語のページ
+
+- [K LAW OFFICE | 韓国の民事・刑事事件と紛争解決](https://klawoffice.kr/ja/): ソウルの法律事務所 K LAW OFFICE が、韓国の警察からの出頭要請、賃貸借の保証金、契約や代金をめぐる問題などを日本語で解説します。お問い合わせ・ご相談は韓国語または英語で承ります。 [Markdown](https://klawoffice.kr/ja/index.md).
+- [韓国での取扱業務 | K LAW OFFICE](https://klawoffice.kr/ja/practice-areas/): 韓国の民事訴訟、刑事事件、企業法務、交渉・調停を扱う K LAW OFFICE の業務案内です。争点や期限に応じて、検討する手続とご相談前に整理しておく資料をご案内します。 [Markdown](https://klawoffice.kr/ja/practice-areas/index.md).
+- [韓国の法律ガイド | K LAW OFFICE](https://klawoffice.kr/ja/legal-guides/): 韓国での警察の事情聴取、賃貸借の保証金、契約代金、解雇、離婚、在留期間など、身近な問題を日本語で解説します。状況に応じて、最初に確認することや手元に残しておく資料を探せます。 [Markdown](https://klawoffice.kr/ja/legal-guides/index.md).
+- [韓国の取引先から入金がないとき | K LAW OFFICE](https://klawoffice.kr/ja/guide-contract-disputes): 韓国の取引先との契約で支払いが遅れたときに、代金の争いと支払日の問題を区別し、交渉、調停、支払命令、訴訟を選ぶ際の判断材料を示します。 [Markdown](https://klawoffice.kr/ja/guide-contract-disputes.md).
+- [韓国で刑事告訴をするには | K LAW OFFICE](https://klawoffice.kr/ja/guide-criminal-complaint): 韓国での告訴と告発の違い、告訴状に書く内容、提出先、期限、捜査結果の通知を受け取ったときの確認事項をまとめました。 [Markdown](https://klawoffice.kr/ja/guide-criminal-complaint.md).
+- [韓国での国際離婚と子どものこと | K LAW OFFICE](https://klawoffice.kr/ja/guide-divorce): 夫婦が日本と韓国に分かれて暮らす場合などに、離婚の手続をどこで進められるか、子どもの養育、財産分与、在留資格について何を確認するかを案内します。 [Markdown](https://klawoffice.kr/ja/guide-divorce.md).
+- [韓国の警察から連絡を受けたら | K LAW OFFICE](https://klawoffice.kr/ja/guide-police): 出頭を求められたときの確認事項と、通訳の依頼、弁護人の立会い、調書に署名する前の注意点を説明します。 [Markdown](https://klawoffice.kr/ja/guide-police.md).
+- [韓国の賃貸住宅と保証金の返還 | K LAW OFFICE](https://klawoffice.kr/ja/guide-rent): 韓国のチョンセやウォルセで保証金が返ってこないときに、退去や帰国の前に確認したい契約の終了、住所の届出、賃借権登記の手続を説明します。 [Markdown](https://klawoffice.kr/ja/guide-rent.md).
+- [韓国で犯罪被害に遭ったら | K LAW OFFICE](https://klawoffice.kr/ja/guide-victim): 韓国で犯罪被害に遭ったときの通報先、証拠の残し方、警察への保護の相談、損害の回復に向けた手続を案内します。 [Markdown](https://klawoffice.kr/ja/guide-victim.md).
+- [韓国の在留期限を過ぎたら | K LAW OFFICE](https://klawoffice.kr/ja/guide-visa-overstay): 韓国での在留期限の確認方法、出入国当局から届く通知の読み方、自主出国や再入国を考える際の注意点をまとめました。 [Markdown](https://klawoffice.kr/ja/guide-visa-overstay.md).
+- [韓国での未払い賃金と解雇 | K LAW OFFICE](https://klawoffice.kr/ja/guide-workplace): 韓国の職場で給与が支払われない場合や、突然解雇を告げられた場合に、手元に残す資料と相談先、申立ての期限を整理します。 [Markdown](https://klawoffice.kr/ja/guide-workplace.md).
 
 ## Contact and currency
 

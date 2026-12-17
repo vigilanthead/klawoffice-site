@@ -4,8 +4,9 @@ description: "How foreign tenants in Korea can protect their deposit and resolve
 language: "en"
 canonical_url: "https://klawoffice.kr/guide-rent"
 alternate_language_url: "https://klawoffice.kr/ko/guide-rent"
+alternate_language_url_ja: "https://klawoffice.kr/ja/guide-rent"
 publisher: "K LAW OFFICE"
-date_modified: "2026-07-28"
+date_modified: "2026-12-17"
 ---
 
 Legal Guide · Civil
@@ -22,6 +23,12 @@ Korea has two primary rental arrangements that differ from systems in many other
 
 -   **Jeonse (전세):** A large lump-sum deposit is paid instead of, or with little, monthly rent. The lease requires the landlord to return the deposit at the end, but actual recovery can be at risk if the landlord or the property cannot support repayment.
 -   **Wolse (월세):** A smaller deposit combined with monthly rent payments. Less deposit risk, but tenants still need to protect the deposit amount.
+
+## Which dates should I take from the Korean lease?
+
+Find the lease period (임대차기간) and the deposit (보증금). Write down the end date, the date you gave notice and any date the landlord proposed for repayment. Keep the message confirming receipt of your notice.
+
+If you are leaving Korea or moving before repayment, mention the departure or move date when seeking advice. Ask how moving and changing your registered address could affect your position before handing over the keys.
 
 ## Protecting Your Deposit: Key Steps
 
@@ -62,13 +69,15 @@ This guide references the following official sources. Deposit priority depends o
 -   [Immigration Control Act Article 88-2(2) — resident-registration effect of alien registration and place-of-stay reporting](https://www.law.go.kr/법령/출입국관리법)
 -   [Supreme Court decision 2015Da254507 — foreign tenant registration](https://law.go.kr/LSW/precInfoP.do?mode=0&precSeq=207117)
 
-### Need Assistance?
+### Your first email
 
-If your landlord is withholding your deposit or you are facing a rental dispute, early legal advice can protect your position.
+Tell us when the lease ends, when you plan to move and whether your landlord has proposed a date to return the deposit.
 
-[Email K Law Office](mailto:kim@klawoffice.kr?subject=Inquiry%20-%20Rent%20Dispute)
+[Civil litigation](/practice-areas/#civil-litigation) · [About Donghyun Kim](/?lang=en#profile)
 
-All inquiries are handled with discretion.
+[Email K LAW OFFICE](mailto:kim@klawoffice.kr?subject=K%20LAW%20OFFICE%20inquiry) · kim@klawoffice.kr
+
+You can write in English. Please leave out ID numbers and attachments.
 
 ### Related Guides
 
@@ -81,5 +90,5 @@ This guide is for general informational purposes only and does not constitute le
 ---
 
 Source and current version: [K LAW OFFICE](https://klawoffice.kr/guide-rent)
-Alternate language: [한국어](https://klawoffice.kr/ko/guide-rent)
+Alternate language: [한국어](https://klawoffice.kr/ko/guide-rent) · [日本語](https://klawoffice.kr/ja/guide-rent)
 This page provides general information only and is not legal advice. Visit the canonical page above for the current version and case-specific review.

@@ -31,8 +31,8 @@ function fingerprint() {
 const readdirRoot = new Set(readdirSync(root,{withFileTypes:true}).filter(i=>i.isDirectory()).map(i=>i.name))
 const maxAge = 15 * 60_000
 let active
-const valid = r => /^Chrom(e|ium)\/\d+$/.test(r.engine) && r.screens === 125 && r.edges === 12 &&
-  r.flows === 20 && r.errors === 0 && r.stamp === fingerprint() &&
+const valid = r => /^Chrom(e|ium)\/\d+$/.test(r.engine) && r.screens === 185 && r.edges === 18 &&
+  r.flows === 20 && r.languages === 20 && r.errors === 0 && r.stamp === fingerprint() &&
   Number.isFinite(r.started) && Date.now() >= r.started && Date.now()-r.started < maxAge
 
 export async function recordRun(req, res) {
@@ -52,9 +52,9 @@ export async function recordRun(req, res) {
     data += chunk
     if (data.length > 1024) return reply(413,{})
   }
-  const {nonce,engine,screens,edges,flows,errors} = JSON.parse(data)
+  const {nonce,engine,screens,edges,flows,languages,errors} = JSON.parse(data)
   if (!active || nonce!==active.nonce) return reply(409,{})
-  const record = {...active,engine:engine.match(/Chrom(?:e|ium)\/\d+/)?.[0],screens,edges,flows,errors}
+  const record = {...active,engine:engine.match(/Chrom(?:e|ium)\/\d+/)?.[0],screens,edges,flows,languages,errors}
   active = undefined
   if (!valid(record)) return reply(409,{})
   mkdirSync(work,{recursive:true})
@@ -68,6 +68,6 @@ export function consumeReceipt() {
   rmSync(receipt)
   if (!valid(r)) throw Error('Missing, incomplete or outdated browser evidence')
   if (process.env.LOOP_OUTPUT) writeFileSync(join(process.env.LOOP_OUTPUT,'screens.json'), JSON.stringify(r))
-  console.log(r.engine, r.screens, r.edges, r.flows)
+  console.log(r.engine, r.screens, r.edges, r.flows, r.languages)
   return true
 }

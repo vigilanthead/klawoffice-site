@@ -4,8 +4,9 @@ description: "부당 대우 또는 임금 체불을 겪는 근로자의 권리�
 language: "ko"
 canonical_url: "https://klawoffice.kr/ko/guide-workplace"
 alternate_language_url: "https://klawoffice.kr/guide-workplace"
+alternate_language_url_ja: "https://klawoffice.kr/ja/guide-workplace"
 publisher: "K LAW OFFICE"
-date_modified: "2026-07-28"
+date_modified: "2026-12-17"
 ---
 
 법률 가이드 · 민사
@@ -63,13 +64,15 @@ K LAW OFFICE 제공
 -   [근로자퇴직급여 보장법 현행 본문](https://www.law.go.kr/법령/근로자퇴직급여보장법)
 -   [외국인근로자의 고용 등에 관한 법률 현행 본문](https://www.law.go.kr/법령/외국인근로자의고용등에관한법률)
 
-### 도움이 필요하신가요?
+### 문의 전에
 
-임금 체불, 부당 해고 또는 직장 내 괴롭힘을 겪고 계신다면, 적극적인 대응이 필요합니다.
+미지급된 기간과 마지막 근무일을 알려 주세요. 해고 통보를 받았다면 통보 날짜와 방법도 적어 주세요.
 
-[이메일 문의](mailto:kim@klawoffice.kr?subject=Inquiry%20-%20Workplace%20Dispute)
+[업무 분야](/ko/practice-areas/) · [김동현 변호사 소개](/ko/#profile)
 
-모든 문의는 신중하게 처리합니다.
+[이메일 문의](mailto:kim@klawoffice.kr?subject=K%20LAW%20OFFICE%20%EC%83%81%EB%8B%B4%20%EB%AC%B8%EC%9D%98) · kim@klawoffice.kr
+
+첫 메일에는 신분증이나 사건 서류 원본을 첨부하지 마세요.
 
 ### 관련 가이드
 
@@ -82,5 +85,5 @@ K LAW OFFICE 제공
 ---
 
 출처 및 최신 버전: [K LAW OFFICE](https://klawoffice.kr/ko/guide-workplace)
-다른 언어: [English](https://klawoffice.kr/guide-workplace)
+다른 언어: [English](https://klawoffice.kr/guide-workplace) · [日本語](https://klawoffice.kr/ja/guide-workplace)
 이 페이지는 일반적인 정보 제공 목적이며 법률 조언이 아닙니다. 최신 내용과 구체적인 사안의 검토는 위 원문 페이지에서 확인해 주시기 바랍니다.

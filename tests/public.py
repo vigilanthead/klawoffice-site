@@ -1,4 +1,4 @@
-"""Offline checks for both languages and all public representations."""
+"""Offline checks for Korean, English and Japanese and all public representations."""
 from collections import Counter
 from datetime import date
 from html.parser import HTMLParser
@@ -9,6 +9,7 @@ from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
 
 BASE = 'https://klawoffice.kr'
+PREFIX = {'en':'', 'ko':'/ko', 'ja':'/ja'}
 stats = Counter()
 errors = []
 
@@ -68,8 +69,8 @@ def target(url, kind):
         check(dest.fragment in ids[p], 'broken anchor ' + url)
 
 
-files = [f for pat in ('*.html', 'ko/**/*.html', '*/index.html') for f in Path().glob(pat)
-         if f.parts[0] in ('ko','practice-areas','legal-guides','privacy','recovery') or len(f.parts)==1]
+files = [f for pat in ('*.html', 'ko/**/*.html', 'ja/**/*.html', '*/index.html') for f in Path().glob(pat)
+         if f.parts[0] in ('ko','ja','practice-areas','legal-guides','privacy','recovery') or len(f.parts)==1]
 pages = {route(f): f for f in sorted(set(files))}
 docs = {k: Document(f.read_text()) for k, f in pages.items()}
 ids = {k:[a['id'] for tag,a in d.tags if 'id' in a] for k,d in docs.items()}
@@ -77,15 +78,16 @@ entries = ElementTree.parse('sitemap.xml').getroot()
 dates = {item[0].text:item[1].text for item in entries}
 catalog = Path('llms.txt').read_text()
 llms = set(re.findall(r'\]\(https://klawoffice\.kr([^)]*)\)',catalog))
-private = {'/privacy/', '/ko/privacy/', '/recovery/'}
+private = {'/privacy/', '/ko/privacy/', '/ja/privacy/', '/recovery/'}
 path = 'site'
-check(len(pages)==25 and private <= pages.keys(), 'expected 25 pages including privacy and recovery')
-check(len(entries)==22 and dates.keys()=={BASE+u for u in pages.keys()-private}, 'sitemap inventory')
+check(len(pages)==37 and private <= pages.keys(), 'expected 37 pages including privacy and recovery')
+check(len(entries)==33 and dates.keys()=={BASE+u for u in pages.keys()-private}, 'sitemap inventory')
 check('Sitemap: '+BASE+'/sitemap.xml' in Path('robots.txt').read_text(), 'robots.txt')
 for path, d in docs.items():
     f = pages[path]
-    ko = path.startswith(('/ko/', '/recovery/'))
-    lang = 'ko' if ko else 'en'
+    lang = 'ko' if path.startswith(('/ko/', '/recovery/')) else 'ja' if path.startswith('/ja/') else 'en'
+    prefix = PREFIX[lang]
+    suffix = path.removeprefix(prefix)
     check(d.values('html','lang')==[lang] and d.title and len(d.find('h1'))==1, 'language/title/h1')
     check(len(ids[path]) == len(set(ids[path])), 'duplicate id')
     check(all('alt' in a for a in d.find('img')), 'alt text')
@@ -98,10 +100,15 @@ for path, d in docs.items():
                 target(a[attribute], 'html')
     if path == '/recovery/':
         continue
-    alt = path[3:] if ko else '/ko'+path
-    check(alt in pages and d.values('link','href',rel='canonical')==[BASE+path], 'canonical')
-    for code, url in [(lang,path),('en' if ko else 'ko',alt),('x-default',alt if ko else path)]:
-        check(d.values('link','href',hreflang=code)==[BASE+url], 'hreflang '+code)
+    check(d.values('link','href',rel='canonical')==[BASE+path], 'canonical')
+    for code, base_path in {**PREFIX, 'x-default':''}.items():
+        url = base_path + suffix
+        check(url in pages and d.values('link','href',rel='alternate',hreflang=code)==[BASE+url], 'hreflang '+code)
+        if code != lang and code != 'x-default':
+            dest = '/?lang=en' if url == '/' else url
+            check(dest in d.values('a','href',lang=code), 'same-topic language switch '+code)
+    scripts = [src for src in d.values('script','src') if src and src.startswith('/assets/language.js')]
+    check(len(scripts)==1 and re.fullmatch(r'/assets/language\.js\?v=[0-9a-f]{12}', scripts[0]), 'language script')
     md = f.with_suffix('.md')
     link = '/'+md.as_posix()
     check(d.values('link','href',type='text/markdown')==[BASE+link], 'Markdown link')
@@ -115,7 +122,11 @@ for path, d in docs.items():
     stats['public'] += 1
     fm = dict(re.findall(r'^([a-z_]+): "(.+)"$',text,re.M))
     check(fm.get('title')==d.title and fm.get('language')==lang,'Markdown title/language')
-    check(fm.get('canonical_url')==BASE+path and fm.get('alternate_language_url')==BASE+alt,'Markdown URLs')
+    alt = 'ko' if lang == 'en' else 'en'
+    third = 'ko' if lang == 'ja' else 'ja'
+    check(fm.get('canonical_url')==BASE+path and fm.get('alternate_language_url')==BASE+PREFIX[alt]+suffix,
+          'Markdown URLs')
+    check(fm.get('alternate_language_url_'+third)==BASE+PREFIX[third]+suffix, 'Markdown third language')
     check(d.values('meta','content',name='description')==[fm.get('description')] and fm.get('description'),'description')
     entry = f"- [{d.title}]({BASE}{path}): {fm['description']} [Markdown]({BASE}{link})."
     check(catalog.splitlines().count(entry)==1, 'llms title/description/links')
@@ -133,16 +144,15 @@ for path, d in docs.items():
         check(sources and sources=={u for u in d.values('a','href') if u and u.startswith('https://') and urlsplit(u).hostname!='klawoffice.kr'},'visible citations')
         check(d.find('a',href='#main') and d.find('main',id='main'),'skip link')
         question = re.search(r'^## (.+)$',text,re.M)
-        check(question and question[1].endswith('?') and question[1] in f.read_text(),'opening question')
+        check(question and question[1].endswith('？' if lang == 'ja' else '?') and question[1] in f.read_text(),'opening question')
     if path.endswith('/legal-guides/'):
-        check(len({u for u in d.values('a','href') if u and u.startswith(('/ko/' if ko else '/')+'guide-')})==8,'guide inventory')
-    if path in ('/','/ko/'):
-        prefix = '/ko' if ko else ''
+        check(len({u for u in d.values('a','href') if u and u.startswith(prefix+'/guide-')})==8,'guide inventory')
+    if suffix == '/':
         check(len(d.find('a',href=prefix+'/practice-areas/'))>=2,'practice area entry in body and header')
-        for slug in ['rent','police','workplace'] + (['contract-disputes'] if ko else []):
+        for slug in ['rent','police','workplace'] + (['contract-disputes'] if lang == 'ko' else []):
             dest = prefix + '/guide-' + slug
             check(d.find('a',href=dest,**{'class':'issue-link'}) and ']('+dest+')' in text, 'issue '+slug)
-check(stats['public']==22 and stats['guides']==16,'public page totals')
+check(stats['public']==33 and stats['guides']==24,'public page totals')
 print(dict(stats))
 if errors:
     raise SystemExit('\n'.join(errors))

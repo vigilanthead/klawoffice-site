@@ -1,29 +1,18 @@
-const PAGE_REPRESENTATIONS = new Map([
-  ["/", "/index.md"],
-  ["/ko/", "/ko/index.md"],
-  ["/privacy/", "/privacy/index.md"],
-  ["/ko/privacy/", "/ko/privacy/index.md"],
-  ["/practice-areas/", "/practice-areas/index.md"],
-  ["/ko/practice-areas/", "/ko/practice-areas/index.md"],
-  ["/legal-guides/", "/legal-guides/index.md"],
-  ["/ko/legal-guides/", "/ko/legal-guides/index.md"],
-  ["/guide-contract-disputes", "/guide-contract-disputes.md"],
-  ["/ko/guide-contract-disputes", "/ko/guide-contract-disputes.md"],
-  ["/guide-police", "/guide-police.md"],
-  ["/ko/guide-police", "/ko/guide-police.md"],
-  ["/guide-workplace", "/guide-workplace.md"],
-  ["/ko/guide-workplace", "/ko/guide-workplace.md"],
-  ["/guide-rent", "/guide-rent.md"],
-  ["/ko/guide-rent", "/ko/guide-rent.md"],
-  ["/guide-victim", "/guide-victim.md"],
-  ["/ko/guide-victim", "/ko/guide-victim.md"],
-  ["/guide-criminal-complaint", "/guide-criminal-complaint.md"],
-  ["/ko/guide-criminal-complaint", "/ko/guide-criminal-complaint.md"],
-  ["/guide-divorce", "/guide-divorce.md"],
-  ["/ko/guide-divorce", "/ko/guide-divorce.md"],
-  ["/guide-visa-overstay", "/guide-visa-overstay.md"],
-  ["/ko/guide-visa-overstay", "/ko/guide-visa-overstay.md"],
-]);
+// Each language has a fixed page for every public topic. Only / negotiates.
+const PAGE_REPRESENTATIONS = new Map();
+const guideTopics = [
+  "contract-disputes", "police", "workplace", "rent", "victim",
+  "criminal-complaint", "divorce", "visa-overstay",
+];
+for (const prefix of ["", "/ko", "/ja"]) {
+  for (const section of ["/", "/privacy/", "/practice-areas/", "/legal-guides/"]) {
+    PAGE_REPRESENTATIONS.set(prefix + section, prefix + section + "index.md");
+  }
+  for (const topic of guideTopics) {
+    const path = prefix + "/guide-" + topic;
+    PAGE_REPRESENTATIONS.set(path, path + ".md");
+  }
+}
 
 const MARKDOWN_TO_CANONICAL = new Map(
   [...PAGE_REPRESENTATIONS].map(([canonicalPath, markdownPath]) => [markdownPath, canonicalPath]),
@@ -32,7 +21,7 @@ const MARKDOWN_TO_CANONICAL = new Map(
 // Pages serves this repository from its root. Keep checks and engineering notes
 // out of the asset fallback, including Markdown that is not a public page.
 const PUBLIC_FILES = new Set([
-  "/robots.txt", "/sitemap.xml", "/llms.txt", "/favicon.ico",
+  "/robots.txt", "/sitemap.xml", "/llms.txt", "/favicon.ico", "/assets/language.js",
   ...MARKDOWN_TO_CANONICAL.keys(),
 ]);
 for (const path of [...PAGE_REPRESENTATIONS.keys(), "/recovery/"]) {
@@ -71,6 +60,32 @@ function prefersMarkdown(request) {
   return markdownQuality > 0 && markdownQuality > htmlQuality;
 }
 
+// Choose the primary language, even when a supported language ranks second.
+// A manual English link must also work without cookies or JavaScript.
+function homeLanguage(url, headers) {
+  if (url.searchParams.get("lang") === "en") return "en";
+  const saved = headers.get("Cookie")?.match(/(?:^|;\s*)klaw_lang=(ko|ja|en)(?:;|$)/);
+  if (saved) return saved[1];
+
+  let primary = "en";
+  let highest = 0;
+  for (const item of (headers.get("Accept-Language") || "").split(",")) {
+    const match = item.trim().match(/^([a-z]{1,8}(?:-[a-z0-9]{1,8})*|\*)(?:\s*;\s*q\s*=\s*(0(?:\.\d{0,3})?|1(?:\.0{0,3})?))?$/i);
+    if (!match) continue;
+    const weight = Number(match[2] ?? 1);
+    if (weight > highest) {
+      highest = weight;
+      primary = match[1].toLowerCase().split("-")[0];
+    }
+  }
+  return primary === "ko" || primary === "ja" ? primary : "en";
+}
+
+function markHomeVariant(headers) {
+  headers.set("Cache-Control", "private, no-store");
+  for (const field of ["Accept", "Accept-Language", "Cookie"]) appendVary(headers, field);
+}
+
 function appendVary(headers, value) {
   const values = new Set(
     (headers.get("Vary") || "")
@@ -100,6 +115,18 @@ export default {
     const directMarkdown = MARKDOWN_TO_CANONICAL.has(url.pathname);
     const negotiatedMarkdown = Boolean(markdownPath && !directMarkdown && prefersMarkdown(request));
 
+    const home = url.pathname === "/" && !negotiatedMarkdown &&
+      mediaQuality(request.headers.get("Accept") || "*/*", "text/html") > 0 &&
+      (request.method === "GET" || request.method === "HEAD");
+    if (home) {
+      const language = homeLanguage(url, request.headers);
+      if (language !== "en") {
+        const headers = new Headers({ Location: "/" + language + "/" + url.search });
+        markHomeVariant(headers);
+        return new Response(null, { status: 302, headers });
+      }
+    }
+
     let assetRequest = request;
     if (negotiatedMarkdown) {
       const markdownUrl = new URL(request.url);
@@ -109,7 +136,8 @@ export default {
 
     const assetResponse = await env.ASSETS.fetch(assetRequest);
     const headers = new Headers(assetResponse.headers);
-    const policyPage = /^\/(?:ko\/)?privacy(?:\/(?:index\.html)?)?$/.test(canonicalPath);
+    if (home) markHomeVariant(headers);
+    const policyPage = /^\/(?:(?:ko|ja)\/)?privacy(?:\/(?:index\.html)?)?$/.test(canonicalPath);
     headers.set("Content-Signal", `search=${policyPage ? "no" : "yes"}, ai-input=yes, ai-train=yes`);
     if (policyPage) headers.set("X-Robots-Tag", "noindex, follow");
 

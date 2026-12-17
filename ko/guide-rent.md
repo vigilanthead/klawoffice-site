@@ -4,8 +4,9 @@ description: "전세금과 보증금을 안전하게 확보하고 임대차 분�
 language: "ko"
 canonical_url: "https://klawoffice.kr/ko/guide-rent"
 alternate_language_url: "https://klawoffice.kr/guide-rent"
+alternate_language_url_ja: "https://klawoffice.kr/ja/guide-rent"
 publisher: "K LAW OFFICE"
-date_modified: "2026-07-28"
+date_modified: "2026-12-17"
 ---
 
 법률 가이드 · 민사
@@ -20,6 +21,10 @@ K LAW OFFICE 제공
 
 -   **전세:** 큰 금액의 보증금을 지급하고 월세를 내지 않거나 적게 내는 방식입니다. 임대차가 끝나면 임대인이 보증금을 반환해야 하지만, 임대인이나 주택의 자력에 문제가 있으면 실제 회수가 어려울 수 있습니다.
 -   **월세:** 상대적으로 적은 보증금과 월 임대료를 함께 내는 방식입니다. 보증금 위험은 상대적으로 낮지만, 적절한 보호 조치가 없다면 보증금을 돌려받지 못할 우려가 있습니다.
+
+## 다음 집 잔금일이 보증금 반환일보다 빠르면 무엇부터 볼까요?
+
+현재 집의 계약 종료일, 집주인이 제시한 반환일, 새집의 잔금일을 한 줄씩 적어 보세요. 세 날짜 사이에 필요한 자금과 이사 일정을 파악한 다음, 집을 비우거나 주소를 옮기기 전에 보증금 보호에 미치는 영향을 검토할 수 있습니다.
 
 ## 보증금 보호를 위한 핵심 절차
 
@@ -60,13 +65,15 @@ K LAW OFFICE 제공
 -   [출입국관리법 제88조의2 제2항 — 외국인등록·체류지 변경신고의 주민등록 대체효](https://www.law.go.kr/법령/출입국관리법)
 -   [대법원 2019. 4. 11. 선고 2015다254507 판결 — 외국인 임차인 등록](https://law.go.kr/LSW/precInfoP.do?mode=0&precSeq=207117)
 
-### 도움이 필요하신가요?
+### 문의 전에
 
-집주인이 보증금을 돌려주지 않을 것처럼 행동한다면, 초기부터 법률적 조언을 얻는 것이 자신의 권리를 보호하는 길입니다.
+계약 만료일과 실제 이사 예정일, 집주인이 보증금을 돌려주겠다고 한 날짜를 구분해 알려 주세요.
 
-[이메일 문의](mailto:kim@klawoffice.kr?subject=Inquiry%20-%20Rent%20Dispute)
+[민사 업무](/ko/practice-areas/#civil) · [김동현 변호사 소개](/ko/#profile)
 
-모든 문의는 신중하게 처리합니다.
+[이메일 문의](mailto:kim@klawoffice.kr?subject=K%20LAW%20OFFICE%20%EC%83%81%EB%8B%B4%20%EB%AC%B8%EC%9D%98) · kim@klawoffice.kr
+
+첫 메일에는 신분증이나 사건 서류 원본을 첨부하지 마세요.
 
 ### 관련 가이드
 
@@ -79,5 +86,5 @@ K LAW OFFICE 제공
 ---
 
 출처 및 최신 버전: [K LAW OFFICE](https://klawoffice.kr/ko/guide-rent)
-다른 언어: [English](https://klawoffice.kr/guide-rent)
+다른 언어: [English](https://klawoffice.kr/guide-rent) · [日本語](https://klawoffice.kr/ja/guide-rent)
 이 페이지는 일반적인 정보 제공 목적이며 법률 조언이 아닙니다. 최신 내용과 구체적인 사안의 검토는 위 원문 페이지에서 확인해 주시기 바랍니다.

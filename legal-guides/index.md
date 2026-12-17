@@ -4,6 +4,7 @@ description: "Practical English-language guides to contract and payment disputes
 language: "en"
 canonical_url: "https://klawoffice.kr/legal-guides/"
 alternate_language_url: "https://klawoffice.kr/ko/legal-guides/"
+alternate_language_url_ja: "https://klawoffice.kr/ja/legal-guides/"
 publisher: "K LAW OFFICE"
 date_modified: "2026-08-10"
 ---
@@ -53,5 +54,5 @@ General legal information for foreign residents in Korea
 ---
 
 Source and current version: [K LAW OFFICE](https://klawoffice.kr/legal-guides/)
-Alternate language: [한국어](https://klawoffice.kr/ko/legal-guides/)
+Alternate language: [한국어](https://klawoffice.kr/ko/legal-guides/) · [日本語](https://klawoffice.kr/ja/legal-guides/)
 This page provides general information only and is not legal advice. Visit the canonical page above for the current version and case-specific review.

@@ -19,7 +19,7 @@ export function asset(path) {
   const file = resolve(root, '.' + name)
   const type = mime[extname(file)]
   if (!type || !file.startsWith(root) || name.includes('..') || name.includes('\\') ||
-      !/^\/(?:(?:ko\/)?(?:index|guide-[a-z-]+|(?:privacy|legal-guides|practice-areas)\/index)\.(?:html|md)|(?:assets|recovery)\/[\w.-]+|sitemap\.xml|(?:llms|robots)\.txt)$/.test(name) ||
+      !/^\/(?:(?:(?:ko|ja)\/)?(?:index|guide-[a-z-]+|(?:privacy|legal-guides|practice-areas)\/index)\.(?:html|md)|(?:assets|recovery)\/[\w.-]+|sitemap\.xml|(?:llms|robots)\.txt)$/.test(name) ||
       !existsSync(file)) return new Response('missing', {status:404})
   return new Response(readFileSync(file), {headers:{'Content-Type':type}})
 }
@@ -96,5 +96,5 @@ export async function send(a, body, override = {}) {
   return r
 }
 
-export const get = (path, accept, method = 'GET') =>
-  worker.fetch(new Request(base + path, {method, headers:{Accept:accept}}), env)
+export const get = (path, accept, method = 'GET', headers = {}) =>
+  worker.fetch(new Request(base + path, {method, headers:{...headers, Accept:accept}}), env)

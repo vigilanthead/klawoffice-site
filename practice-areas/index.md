@@ -4,8 +4,9 @@ description: "K LAW OFFICE advises and represents individuals and businesses in 
 language: "en"
 canonical_url: "https://klawoffice.kr/practice-areas/"
 alternate_language_url: "https://klawoffice.kr/ko/practice-areas/"
+alternate_language_url_ja: "https://klawoffice.kr/ja/practice-areas/"
 publisher: "K LAW OFFICE"
-date_modified: "2026-08-08"
+date_modified: "2026-12-17"
 ---
 
 Practice Areas
@@ -53,3 +54,5 @@ Even matters in the same category may require different responses depending on c
 [Contact K LAW OFFICE](mailto:kim@klawoffice.kr?subject=K%20LAW%20OFFICE%20legal%20inquiry) · [View Legal Guides](/legal-guides/)
 
 General information on this site does not constitute legal advice or create an attorney-client relationship.
+
+[Unpaid contracts](/guide-contract-disputes) · [Police questioning](/guide-police) · [Contract performance](/guide-contract-disputes) · [Rental deposits](/guide-rent)

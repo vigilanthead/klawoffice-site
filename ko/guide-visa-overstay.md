@@ -4,8 +4,9 @@ description: "허용된 체류 기간을 초과하여 대한민국에 체류하�
 language: "ko"
 canonical_url: "https://klawoffice.kr/ko/guide-visa-overstay"
 alternate_language_url: "https://klawoffice.kr/guide-visa-overstay"
+alternate_language_url_ja: "https://klawoffice.kr/ja/guide-visa-overstay"
 publisher: "K LAW OFFICE"
-date_modified: "2026-07-29"
+date_modified: "2026-12-17"
 ---
 
 법률 가이드 · 체류
@@ -60,13 +61,15 @@ K LAW OFFICE 제공
 -   [출입국관리법 시행규칙 현행 본문](https://www.law.go.kr/법령/출입국관리법시행규칙)
 -   [출입국·외국인정책본부 — 종료된 2025~2026 특별 자진출국 제도 공고](https://www.immigration.go.kr/bbs/moj/182/600964/artclView.do)
 
-### 도움이 필요하신가요?
+### 문의 전에
 
-출입국상 결과는 구체적인 사실관계와 현재의 행정 실무에 따라 달라질 수 있습니다. 초기 검토를 통해 가능한 대응 방안을 확인하시기 바랍니다.
+체류기간 만료일과 출입국관서에서 연락받은 날짜를 알려 주세요. 관련 사건이 있다면 현재 단계도 적어 주세요.
 
-[이메일 문의](mailto:kim@klawoffice.kr?subject=Inquiry%20-%20Visa%20Overstay)
+[업무 분야](/ko/practice-areas/) · [김동현 변호사 소개](/ko/#profile)
 
-모든 문의는 신중하게 처리합니다.
+[이메일 문의](mailto:kim@klawoffice.kr?subject=K%20LAW%20OFFICE%20%EC%83%81%EB%8B%B4%20%EB%AC%B8%EC%9D%98) · kim@klawoffice.kr
+
+첫 메일에는 신분증이나 사건 서류 원본을 첨부하지 마세요.
 
 ### 관련 가이드
 
@@ -79,5 +82,5 @@ K LAW OFFICE 제공
 ---
 
 출처 및 최신 버전: [K LAW OFFICE](https://klawoffice.kr/ko/guide-visa-overstay)
-다른 언어: [English](https://klawoffice.kr/guide-visa-overstay)
+다른 언어: [English](https://klawoffice.kr/guide-visa-overstay) · [日本語](https://klawoffice.kr/ja/guide-visa-overstay)
 이 페이지는 일반적인 정보 제공 목적이며 법률 조언이 아닙니다. 최신 내용과 구체적인 사안의 검토는 위 원문 페이지에서 확인해 주시기 바랍니다.

@@ -4,6 +4,7 @@ description: "K LAW OFFICE는 의뢰인이 직면한 법적 문제를 명확하�
 language: "ko"
 canonical_url: "https://klawoffice.kr/ko/"
 alternate_language_url: "https://klawoffice.kr/"
+alternate_language_url_ja: "https://klawoffice.kr/ja/"
 publisher: "K LAW OFFICE"
 date_modified: "2026-12-17"
 ---
@@ -12,9 +13,9 @@ date_modified: "2026-12-17"
 
 # K LAW OFFICE
 
-의뢰인이 직면한 법적 문제를 명확하게 분석하고, 현실적인 해결 방향을 제시합니다.
+민사·형사 사건과 기업 법무를 다룹니다. 분쟁이 생기면 협상과 조정, 소송에 드는 시간과 비용, 합의나 판결이 실제로 이행될 가능성을 함께 살핍니다.
 
-[법률 가이드 보기](/ko/legal-guides/) [이메일 문의](mailto:kim@klawoffice.kr?subject=K%20LAW%20OFFICE%20inquiry)
+[법률 가이드 보기](/ko/legal-guides/) [이메일 문의](mailto:kim@klawoffice.kr?subject=K%20LAW%20OFFICE%20%EC%83%81%EB%8B%B4%20%EB%AC%B8%EC%9D%98)
 
 -   민사 소송
 -   형사 사건
@@ -41,7 +42,9 @@ K LAW OFFICE 소개
 ## 명확한 분석과<br>
 현실적인 해결책
 
-의뢰인이 마주한 민·형사 사건과 그에 수반되는 조정 사무를 수행함으로써 의뢰인이 최대한의 이익을 도모할 수 있도록 조력합니다.
+거래처가 대금을 미루고 있다면, 미수금을 받으면서 거래를 계속할 수 있을까요? 먼저 상대방이 금액을 다투는지, 지급할 시기를 미루는지 구분합니다. 다음 납품일과 약속한 지급일을 비교하면 거래를 계속할 때 부담할 위험도 보입니다.
+
+[대금이 밀린 거래의 대응 방법](/ko/guide-contract-disputes)
 
 ### 업무 방식
 
@@ -125,7 +128,7 @@ K LAW OFFICE 소개
 
 ## 문의
 
-사건의 간략한 개요와 경위, 그리고 특별히 고려해야 할 사항이 있다면 이를 정리하여 이메일로 보내주시기 바랍니다. 체포나 구금이 임박하였거나 엄격한 처리 기한이 걸려 있는 사안이라면 이메일 제목에 명확히 기재해 주십시오.
+처음에는 어떤 일이 있었고 무엇을 해결하고 싶은지 간략히 적어 주세요. 조사나 재판 일정, 답변 기한이 있다면 본문 첫 줄에 날짜를 적어 주세요. 신분증과 사건 서류는 요청을 받은 뒤 보내셔도 됩니다.
 
 ### 이메일
 
@@ -150,5 +153,5 @@ K LAW OFFICE 민사 · 형사 · 분쟁 해결
 ---
 
 출처 및 최신 버전: [K LAW OFFICE](https://klawoffice.kr/ko/)
-다른 언어: [English](https://klawoffice.kr/)
+다른 언어: [English](https://klawoffice.kr/?lang=en) · [日本語](https://klawoffice.kr/ja/)
 이 페이지는 일반적인 정보 제공 목적이며 법률 조언이 아닙니다. 최신 내용과 구체적인 사안의 검토는 위 원문 페이지에서 확인해 주시기 바랍니다.

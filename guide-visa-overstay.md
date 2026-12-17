@@ -4,8 +4,9 @@ description: "How Korean immigration law addresses visa overstay, including poss
 language: "en"
 canonical_url: "https://klawoffice.kr/guide-visa-overstay"
 alternate_language_url: "https://klawoffice.kr/ko/guide-visa-overstay"
+alternate_language_url_ja: "https://klawoffice.kr/ja/guide-visa-overstay"
 publisher: "K LAW OFFICE"
-date_modified: "2026-07-28"
+date_modified: "2026-12-17"
 ---
 
 Legal Guide · Immigration
@@ -60,13 +61,15 @@ This guide references the following official sources. Immigration policy and tem
 -   [Enforcement Rule of the Immigration Control Act — official current text](https://www.law.go.kr/법령/출입국관리법시행규칙)
 -   [Korea Immigration Service — expired 2025–2026 special voluntary-departure program](https://www.immigration.go.kr/bbs/moj/182/600964/artclView.do)
 
-### Need Assistance?
+### Your first email
 
-Immigration consequences can depend on the facts and current administrative practice. Early advice can help you assess the available options.
+Tell us when your permitted stay ends or ended, the name of any notice you received and the date of your next appointment.
 
-[Email K Law Office](mailto:kim@klawoffice.kr?subject=Inquiry%20-%20Visa%20Overstay)
+[Practice areas](/practice-areas/) · [About Donghyun Kim](/?lang=en#profile)
 
-All inquiries are handled with discretion.
+[Email K LAW OFFICE](mailto:kim@klawoffice.kr?subject=K%20LAW%20OFFICE%20inquiry) · kim@klawoffice.kr
+
+You can write in English. Please leave out ID numbers and attachments.
 
 ### Related Guides
 
@@ -79,5 +82,5 @@ This guide is for general informational purposes only and does not constitute le
 ---
 
 Source and current version: [K LAW OFFICE](https://klawoffice.kr/guide-visa-overstay)
-Alternate language: [한국어](https://klawoffice.kr/ko/guide-visa-overstay)
+Alternate language: [한국어](https://klawoffice.kr/ko/guide-visa-overstay) · [日本語](https://klawoffice.kr/ja/guide-visa-overstay)
 This page provides general information only and is not legal advice. Visit the canonical page above for the current version and case-specific review.

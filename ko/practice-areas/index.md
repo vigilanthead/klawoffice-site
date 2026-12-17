@@ -4,8 +4,9 @@ description: "K LAW OFFICE는 개인과 기업의 민사·형사 사건, 기업 
 language: "ko"
 canonical_url: "https://klawoffice.kr/ko/practice-areas/"
 alternate_language_url: "https://klawoffice.kr/practice-areas/"
+alternate_language_url_ja: "https://klawoffice.kr/ja/practice-areas/"
 publisher: "K LAW OFFICE"
-date_modified: "2026-08-08"
+date_modified: "2026-12-17"
 ---
 
 업무 분야
@@ -53,3 +54,5 @@ K LAW OFFICE는 개인과 기업의 민사·형사 사건, 기업 법무 및 분
 [문의하기](mailto:kim@klawoffice.kr?subject=K%20LAW%20OFFICE%20문의) · [법률 가이드 보기](/ko/legal-guides/)
 
 이 사이트의 내용은 일반적인 정보이며, 개별 사건에 대한 법률 조언이나 위임 관계의 성립을 의미하지 않습니다.
+
+[계약·대금 분쟁](/ko/guide-contract-disputes) · [경찰 조사](/ko/guide-police) · [거래대금과 계약 이행](/ko/guide-contract-disputes) · [보증금 반환](/ko/guide-rent)

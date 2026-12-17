@@ -4,8 +4,9 @@ description: "이혼 절차를 시작하기 전과 시작한 이후 알아야 �
 language: "ko"
 canonical_url: "https://klawoffice.kr/ko/guide-divorce"
 alternate_language_url: "https://klawoffice.kr/guide-divorce"
+alternate_language_url_ja: "https://klawoffice.kr/ja/guide-divorce"
 publisher: "K LAW OFFICE"
-date_modified: "2026-07-28"
+date_modified: "2026-12-17"
 ---
 
 법률 가이드 · 가사
@@ -59,13 +60,15 @@ K LAW OFFICE 제공
 -   [출입국관리법 시행령 별표 1의2 — 현행 혼인 기반 체류자격](https://www.law.go.kr/법령/출입국관리법시행령)
 -   [대법원 2019. 7. 4. 선고 2018두66869 판결 — 혼인 기반 체류 관련](https://www.law.go.kr/LSW/precInfoP.do?precSeq=208746)
 
-### 도움이 필요하신가요?
+### 문의 전에
 
-이혼은 여러 법적 문제들을 고려하여 신중하게 처리되어야 합니다. 본인의 권리를 보호하기 위해 초기부터 법률 조언을 받는 것을 권합니다.
+현재 거주지와 자녀의 거주지, 이미 진행 중인 절차가 있는지 알려 주세요.
 
-[이메일 문의](mailto:kim@klawoffice.kr?subject=Inquiry%20-%20Divorce)
+[업무 분야](/ko/practice-areas/) · [김동현 변호사 소개](/ko/#profile)
 
-모든 문의는 신중하게 처리합니다.
+[이메일 문의](mailto:kim@klawoffice.kr?subject=K%20LAW%20OFFICE%20%EC%83%81%EB%8B%B4%20%EB%AC%B8%EC%9D%98) · kim@klawoffice.kr
+
+첫 메일에는 신분증이나 사건 서류 원본을 첨부하지 마세요.
 
 ### 관련 가이드
 
@@ -78,5 +81,5 @@ K LAW OFFICE 제공
 ---
 
 출처 및 최신 버전: [K LAW OFFICE](https://klawoffice.kr/ko/guide-divorce)
-다른 언어: [English](https://klawoffice.kr/guide-divorce)
+다른 언어: [English](https://klawoffice.kr/guide-divorce) · [日本語](https://klawoffice.kr/ja/guide-divorce)
 이 페이지는 일반적인 정보 제공 목적이며 법률 조언이 아닙니다. 최신 내용과 구체적인 사안의 검토는 위 원문 페이지에서 확인해 주시기 바랍니다.

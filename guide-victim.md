@@ -4,8 +4,9 @@ description: "What foreign crime victims should know about their rights and the 
 language: "en"
 canonical_url: "https://klawoffice.kr/guide-victim"
 alternate_language_url: "https://klawoffice.kr/ko/guide-victim"
+alternate_language_url_ja: "https://klawoffice.kr/ja/guide-victim"
 publisher: "K LAW OFFICE"
-date_modified: "2026-12-11"
+date_modified: "2026-12-17"
 ---
 
 Legal Guide · Criminal
@@ -35,7 +36,7 @@ You may also refer to:
 
 -   [Police Investigation in Korea](/guide-police)
 -   [Filing a Criminal Complaint](/guide-criminal-complaint)
--   [Civil Claims for Damages](/#civil-mediation)
+-   [Civil Claims for Damages](/?lang=en#civil-mediation)
 
 ## Your Rights During the Investigation
 
@@ -71,13 +72,15 @@ This guide references the following official sources. Rights and remedies vary b
 -   [Criminal Procedure Act: complaints and accusations, non-referral objections, and court review](https://www.law.go.kr/법령/형사소송법)
 -   [Public Prosecution Service Act, Article 57: appeals against non-prosecution](https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1035298851)
 
-### Need Assistance?
+### Your first email
 
-If you have been the victim of a crime in Korea, legal advice can help identify and exercise the rights available for your procedural status.
+Make sure you are safe first. When it is safe to write, tell us when the incident happened and whether you have made a report.
 
-[Email K Law Office](mailto:kim@klawoffice.kr?subject=Inquiry%20-%20Crime%20Victim)
+[Criminal matters](/practice-areas/#criminal-matters) · [About Donghyun Kim](/?lang=en#profile)
 
-All inquiries are handled with discretion.
+[Email K LAW OFFICE](mailto:kim@klawoffice.kr?subject=K%20LAW%20OFFICE%20inquiry) · kim@klawoffice.kr
+
+You can write in English. Please leave out ID numbers and attachments.
 
 ### Related Guides
 
@@ -90,5 +93,5 @@ This guide is for general informational purposes only and does not constitute le
 ---
 
 Source and current version: [K LAW OFFICE](https://klawoffice.kr/guide-victim)
-Alternate language: [한국어](https://klawoffice.kr/ko/guide-victim)
+Alternate language: [한국어](https://klawoffice.kr/ko/guide-victim) · [日本語](https://klawoffice.kr/ja/guide-victim)
 This page provides general information only and is not legal advice. Visit the canonical page above for the current version and case-specific review.

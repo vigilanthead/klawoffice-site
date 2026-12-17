@@ -3,7 +3,8 @@
 const sections = ['', 'legal-guides/', 'practice-areas/', 'privacy/',
   'guide-contract-disputes', 'guide-criminal-complaint', 'guide-divorce', 'guide-police',
   'guide-rent', 'guide-victim', 'guide-visa-overstay', 'guide-workplace']
-const pages = [...sections.flatMap(path => ['/' + path, '/ko/' + path]), '/recovery/']
+const homes = {en:'/', ko:'/ko/', ja:'/ja/'}
+const pages = [...sections.flatMap(path => Object.values(homes).map(home => home + path)), '/recovery/']
 const heights = {320:640, 390:844, 768:1024, 1366:850, 1440:900}
 const homeEdges = [740,741,880,881,1040,1041]
 const frame = document.querySelector('iframe')
@@ -46,20 +47,27 @@ function resize(width) {
     button.setAttribute('aria-pressed', String(Number(button.dataset.width) === width))
   fit()
 }
-async function openPage(path) {
+async function openPage(path, expected = path, clickLanguage) {
+  let timer
   const loaded = new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error('페이지 로딩 시간 초과')), 20000)
-    frame.onload = () => { clearTimeout(timer); resolve() }
+    timer = setTimeout(() => reject(new Error('페이지 로딩 시간 초과')), 20000)
+    frame.onload = resolve
   })
-  frame.src = path === '/' ? '/?home' : path
-  await loaded
-  ensure(doc()?.location.pathname === path.split('?')[0], '페이지 경로 불일치')
+  try {
+    if (clickLanguage) await activate(query('.lang-toggle a[lang="' + clickLanguage + '"]'))
+    else frame.src = path === '/' ? '/?home' : path
+    await loaded
+  } finally {
+    clearTimeout(timer)
+    frame.onload = null
+  }
+  ensure(doc()?.location.pathname === expected.split('?')[0], '페이지 경로 불일치 · ' + expected)
   await doc().fonts.ready
   fit()
 }
 function checkPage(path, width) {
-  const ko = path.startsWith('/ko/') || path === '/recovery/'
-  ensure(frame.contentWindow.innerWidth === width && doc().documentElement.lang === (ko ? 'ko' : 'en'),
+  const lang = path === '/recovery/' || path.startsWith('/ko/') ? 'ko' : path.startsWith('/ja/') ? 'ja' : 'en'
+  ensure(frame.contentWindow.innerWidth === width && doc().documentElement.lang === lang,
     '표시 너비 또는 언어 오류')
   ensure(doc().title && visible(query('h1')) && query('h1').textContent.trim() &&
     query('link[rel="stylesheet"]')?.sheet && [...doc().images].every(img => img.naturalWidth),
@@ -69,9 +77,18 @@ function checkPage(path, width) {
   if (path === '/recovery/') {
     ensure(visible(field('start')) && visible(query('[data-book]')), '자가진단·신청 버튼')
   } else {
-    const alternate = ko ? path.slice(3) : '/ko' + path
     ensure(query('link[rel="canonical"]')?.href === 'https://klawoffice.kr' + path, '대표 주소')
-    ensure([...doc().links].some(a => a.getAttribute('href') === alternate && visible(a)), '언어 전환 링크')
+    for (const [target, home] of Object.entries(homes)) {
+      if (target === lang) continue
+      const url = home + path.slice(homes[lang].length)
+      const href = url === '/' ? '/?lang=en' : url
+      const a = query('nav a[lang="' + target + '"][href="' + href + '"]')
+      ensure(visible(a), target + ' 언어 전환 링크')
+      const r = a.getBoundingClientRect()
+      ensure(r.left >= 0 && r.right <= width &&
+        a.contains(doc().elementFromPoint(r.left + r.width/2, r.top + r.height/2)),
+        target + ' 언어 전환 링크 가림')
+    }
     ensure(visible(query('a[href^="mailto:kim@klawoffice.kr"]')), '이메일 문의')
   }
   if (/\/guide-/.test(path)) {
@@ -89,7 +106,7 @@ function checkPage(path, width) {
         problems.push('브랜드와 돌아가기 겹침 ' + overlap.toFixed(1) + 'px')
     }
   }
-  if (path === '/' || path === '/ko/') {
+  if (Object.values(homes).includes(path)) {
     const practice = 'a[href="' + path + 'practice-areas/"]'
     for (const selector of ['.primary-nav ', '#civil-mediation ']) {
       const a = query(selector + practice), rect = a?.getBoundingClientRect()
@@ -97,7 +114,7 @@ function checkPage(path, width) {
         problems.push(selector + '업무 분야 링크')
     }
     const names = ['police', 'rent', 'workplace']
-    if (ko) names.push('contract-disputes')
+    if (lang === 'ko') names.push('contract-disputes')
     const issues = names.map(name => query('.issue-link[href="' + path + 'guide-' + name + '"]'))
     if (!issues.every(visible)) problems.push('문제별 안내 경로')
     else if (width === 390 && Math.min(...issues.map(a => a.getBoundingClientRect().top)) >= 844)
@@ -123,6 +140,45 @@ const book = () => activate(query('button[data-book]'))
 async function closeDialog() {
   await click('close')
   await until(() => !field('title'), '대화상자 닫기')
+}
+
+// Exercise each visible language link rather than manufacturing a preference.
+// Returning via /?auto must replay the choice, even when it matches the browser.
+async function languageFlow(counts) {
+  const preference = () => document.cookie.match(/(?:^|;\s*)klaw_lang=([^;]*)/)?.[1]
+  const scope = '; Path=/; SameSite=Lax; Secure'
+  const original = preference()
+  const expires = (await window.cookieStore?.get('klaw_lang'))?.expires
+  const clear = () => { document.cookie = 'klaw_lang=; Max-Age=0' + scope }
+  const steps = [
+    // Action, expected URL, saved setting after navigation. Null action clicks the target language.
+    ['/ko/guide-rent', '/ko/guide-rent', undefined],
+    [null, '/ja/guide-rent', 'ja'],
+    ['/?auto', '/ja/?auto', 'ja'],
+    [null, '/?lang=en', 'en'],
+    ['/?auto', '/?auto', 'en'],
+    [null, '/ko/', 'ko'],
+    ['/?auto', '/ko/?auto', 'ko'],
+    ['/guide-rent', '/guide-rent', 'ko'],
+    ['/?lang=en', '/?lang=en', 'ko'],
+    ['/?home', '/?home', 'ko'],
+  ]
+  try {
+    clear()
+    for (const [action, expected, saved] of steps) {
+      await openPage(action, expected, action === null ? saved : undefined)
+      const {pathname, search} = doc().location
+      ensure(pathname + search === expected, '언어 경로와 쿼리 · ' + expected)
+      ensure(preference() === saved, '언어 선택 저장 · ' + expected)
+      checkPage(pathname, frame.contentWindow.innerWidth)
+      counts.languages++
+    }
+  } finally {
+    if (original === undefined) clear()
+    else document.cookie = 'klaw_lang=' + original + scope +
+      (expires ? '; Expires=' + new Date(expires).toUTCString() : '')
+    ensure(preference() === original, '기존 언어 설정 복구')
+  }
 }
 
 async function diagnostics(record) {
@@ -224,10 +280,10 @@ async function intake(mode, record) {
 }
 
 async function run() {
-  const errors = [], counts = {screens:0, edges:0, flows:0}
+  const errors = [], counts = {screens:0, edges:0, flows:0, languages:0}
   const progress = label => { result.textContent = label }
   const summary = () => '화면 ' + counts.screens + '건 · 홈 경계 ' + counts.edges +
-    '건 · 진단·신청 ' + counts.flows + '건 · 실패 ' + errors.length + '건'
+    '건 · 언어 선택 ' + counts.languages + '건 · 진단·신청 ' + counts.flows + '건 · 실패 ' + errors.length + '건'
   result.dataset.state = 'running'
   for (const b of buttons) b.disabled = true
   frame.style.pointerEvents = 'none'
@@ -236,11 +292,11 @@ async function run() {
     const {nonce} = await json('/qa-begin')
     ensure(nonce, '시험 식별자 없음')
     for (const path of pages) {
-      progress('화면 검사 ' + path + ' · ' + counts.screens + ' / 125')
+      progress('화면 검사 ' + path + ' · ' + counts.screens + ' / 185')
       resize(390)
       await openPage(path)
       const widths = [320,390,768,1366,1440]
-      if (path === '/' || path === '/ko/') widths.push(...homeEdges)
+      if (Object.values(homes).includes(path)) widths.push(...homeEdges)
       for (const width of widths) {
         resize(width)
         await doc().fonts.ready
@@ -255,6 +311,9 @@ async function run() {
         counts.flows++
         if (!ok || overflow() > 0) errors.push(width + 'px · ' + label + ' · 넘침 ' + overflow())
       }
+      progress('언어 선택과 재방문 ' + width + 'px')
+      try { await languageFlow(counts) }
+      catch (e) { errors.push(width + 'px · 언어 · ' + e.message) }
       progress('자가진단 및 My CASE ' + width + 'px')
       await diagnostics(record)
       for (const mode of ['normal','refused','delayed','lost','timeout','close']) {
@@ -263,7 +322,7 @@ async function run() {
         catch (e) { errors.push(width + 'px · ' + mode + ' · ' + e.message) }
       }
     }
-    ensure(counts.screens === 125 && counts.edges === 12 && counts.flows === 20, '검사 누락')
+    ensure(counts.screens === 185 && counts.edges === 18 && counts.flows === 20 && counts.languages === 20, '검사 누락')
     if (!errors.length) {
       const response = await fetch('/qa-pass', {method:'POST', headers:{'Content-Type':'application/json'},
         body:JSON.stringify({nonce, engine:navigator.userAgent, ...counts, errors:0}), signal:AbortSignal.timeout(12000)})

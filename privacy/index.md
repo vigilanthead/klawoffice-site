@@ -37,6 +37,8 @@ Information is destroyed without undue delay when it is no longer necessary and 
 ## 7. Cookies
 K LAW OFFICE does not use cookies for behavioral advertising or cross-site tracking. Hosting or security providers may use technical information or cookies necessary for enabled delivery or security functions.
 
+The homepage uses your browser’s preferred language. If you choose a language in the header, the klaw_lang cookie stores only the language code (en, ko or ja) for up to 180 days for future visits. You can block or delete this site’s cookies in your browser’s privacy settings. You can still switch languages if you block cookies.
+
 ## 8. Rights
 Subject to applicable law, individuals may request access, correction, deletion, or suspension of processing.
 
@@ -51,4 +53,4 @@ Email: kim@klawoffice.kr
 ## 11. Changes
 Material changes and the effective date will be published on the Privacy Policy page.
 
-[K LAW OFFICE home](https://klawoffice.kr/) · [한국어](https://klawoffice.kr/ko/privacy/)
+[K LAW OFFICE](/?lang=en) · [한국어](/ko/privacy/) · [日本語](/ja/privacy/)

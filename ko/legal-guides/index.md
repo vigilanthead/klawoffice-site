@@ -4,6 +4,7 @@ description: "계약·대금, 경찰 조사, 부동산·임대차, 직장, 가�
 language: "ko"
 canonical_url: "https://klawoffice.kr/ko/legal-guides/"
 alternate_language_url: "https://klawoffice.kr/legal-guides/"
+alternate_language_url_ja: "https://klawoffice.kr/ja/legal-guides/"
 publisher: "K LAW OFFICE"
 date_modified: "2026-10-02"
 ---
@@ -53,5 +54,5 @@ date_modified: "2026-10-02"
 ---
 
 출처 및 최신 버전: [K LAW OFFICE](https://klawoffice.kr/ko/legal-guides/)
-다른 언어: [English](https://klawoffice.kr/legal-guides/)
+다른 언어: [English](https://klawoffice.kr/legal-guides/) · [日本語](https://klawoffice.kr/ja/legal-guides/)
 이 페이지는 일반적인 정보 제공 목적이며 법률 조언이 아닙니다. 최신 내용과 구체적인 사안의 검토는 위 원문 페이지에서 확인해 주시기 바랍니다.

@@ -4,8 +4,9 @@ description: "범죄 피해자가 알아야 할 권리와 형사 절차를 안�
 language: "ko"
 canonical_url: "https://klawoffice.kr/ko/guide-victim"
 alternate_language_url: "https://klawoffice.kr/guide-victim"
+alternate_language_url_ja: "https://klawoffice.kr/ja/guide-victim"
 publisher: "K LAW OFFICE"
-date_modified: "2026-12-11"
+date_modified: "2026-12-17"
 ---
 
 법률 가이드 · 형사
@@ -69,13 +70,15 @@ K LAW OFFICE 제공
 -   [형사소송법: 고소·고발, 불송치 이의신청 및 재정신청](https://www.law.go.kr/법령/형사소송법)
 -   [공소청법 제57조: 불기소 처분에 대한 항고](https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1035298851)
 
-### 도움이 필요하신가요?
+### 문의 전에
 
-범죄 피해를 입었다면 법률 상담을 통해 자신의 절차상 지위에 적용되는 권리를 확인하고 행사하는 데 도움을 받을 수 있습니다.
+현재 안전한지 먼저 확인하세요. 피해를 입은 때와 신고 여부, 이미 받은 안내를 간략히 적어 주세요.
 
-[이메일 문의](mailto:kim@klawoffice.kr?subject=Inquiry%20-%20Crime%20Victim)
+[형사 업무](/ko/practice-areas/#criminal) · [김동현 변호사 소개](/ko/#profile)
 
-모든 문의는 신중하게 처리합니다.
+[이메일 문의](mailto:kim@klawoffice.kr?subject=K%20LAW%20OFFICE%20%EC%83%81%EB%8B%B4%20%EB%AC%B8%EC%9D%98) · kim@klawoffice.kr
+
+첫 메일에는 신분증이나 사건 서류 원본을 첨부하지 마세요.
 
 ### 관련 가이드
 
@@ -88,5 +91,5 @@ K LAW OFFICE 제공
 ---
 
 출처 및 최신 버전: [K LAW OFFICE](https://klawoffice.kr/ko/guide-victim)
-다른 언어: [English](https://klawoffice.kr/guide-victim)
+다른 언어: [English](https://klawoffice.kr/guide-victim) · [日本語](https://klawoffice.kr/ja/guide-victim)
 이 페이지는 일반적인 정보 제공 목적이며 법률 조언이 아닙니다. 최신 내용과 구체적인 사안의 검토는 위 원문 페이지에서 확인해 주시기 바랍니다.

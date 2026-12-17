@@ -4,8 +4,9 @@ description: "How foreigners can file a criminal complaint in Korea, from prepar
 language: "en"
 canonical_url: "https://klawoffice.kr/guide-criminal-complaint"
 alternate_language_url: "https://klawoffice.kr/ko/guide-criminal-complaint"
+alternate_language_url_ja: "https://klawoffice.kr/ja/guide-criminal-complaint"
 publisher: "K LAW OFFICE"
-date_modified: "2026-12-11"
+date_modified: "2026-12-17"
 ---
 
 Legal Guide · Criminal
@@ -65,13 +66,15 @@ This guide references the following official sources. Complaint periods and revi
 -   [Supreme Court — official summary-order procedure guide](https://jifi.scourt.go.kr/foreigner/ko/html/proceedings/criminal/introduction_summary.html)
 -   [Public Prosecution Service Act, Article 57: appeals against non-prosecution](https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1035298851)
 
-### Need Assistance?
+### Your first email
 
-If you have been harmed and are considering a complaint, legal advice can help identify the proper procedure and organize the facts and evidence.
+Briefly describe the incident. If you have already filed a complaint, tell us which office contacted you and when you received its latest notice.
 
-[Email K Law Office](mailto:kim@klawoffice.kr?subject=Inquiry%20-%20Criminal%20Complaint)
+[Criminal matters](/practice-areas/#criminal-matters) · [About Donghyun Kim](/?lang=en#profile)
 
-All inquiries are handled with discretion.
+[Email K LAW OFFICE](mailto:kim@klawoffice.kr?subject=K%20LAW%20OFFICE%20inquiry) · kim@klawoffice.kr
+
+You can write in English. Please leave out ID numbers and attachments.
 
 ### Related Guides
 
@@ -84,5 +87,5 @@ This guide is for general informational purposes only and does not constitute le
 ---
 
 Source and current version: [K LAW OFFICE](https://klawoffice.kr/guide-criminal-complaint)
-Alternate language: [한국어](https://klawoffice.kr/ko/guide-criminal-complaint)
+Alternate language: [한국어](https://klawoffice.kr/ko/guide-criminal-complaint) · [日本語](https://klawoffice.kr/ja/guide-criminal-complaint)
 This page provides general information only and is not legal advice. Visit the canonical page above for the current version and case-specific review.

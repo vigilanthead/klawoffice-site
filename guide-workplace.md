@@ -4,8 +4,9 @@ description: "Rights and remedies for foreign workers in Korea facing unfair dis
 language: "en"
 canonical_url: "https://klawoffice.kr/guide-workplace"
 alternate_language_url: "https://klawoffice.kr/ko/guide-workplace"
+alternate_language_url_ja: "https://klawoffice.kr/ja/guide-workplace"
 publisher: "K LAW OFFICE"
-date_modified: "2026-07-28"
+date_modified: "2026-12-17"
 ---
 
 Legal Guide · Civil
@@ -63,13 +64,15 @@ This guide references the following official sources. Workplace size, worker sta
 -   [Act on the Guarantee of Employees’ Retirement Benefits — official current text](https://www.law.go.kr/법령/근로자퇴직급여보장법)
 -   [Act on the Employment, etc. of Foreign Workers — official current text](https://www.law.go.kr/법령/외국인근로자의고용등에관한법률)
 
-### Need Assistance?
+### Your first email
 
-If you are facing unpaid wages, unfair dismissal, or workplace harassment, understanding your rights is the first step.
+List the unpaid pay periods and your last day of work. If you received a dismissal notice in Korean, include the date and the heading.
 
-[Email K Law Office](mailto:kim@klawoffice.kr?subject=Inquiry%20-%20Workplace%20Dispute)
+[Practice areas](/practice-areas/) · [About Donghyun Kim](/?lang=en#profile)
 
-All inquiries are handled with discretion.
+[Email K LAW OFFICE](mailto:kim@klawoffice.kr?subject=K%20LAW%20OFFICE%20inquiry) · kim@klawoffice.kr
+
+You can write in English. Please leave out ID numbers and attachments.
 
 ### Related Guides
 
@@ -82,5 +85,5 @@ This guide is for general informational purposes only and does not constitute le
 ---
 
 Source and current version: [K LAW OFFICE](https://klawoffice.kr/guide-workplace)
-Alternate language: [한국어](https://klawoffice.kr/ko/guide-workplace)
+Alternate language: [한국어](https://klawoffice.kr/ko/guide-workplace) · [日本語](https://klawoffice.kr/ja/guide-workplace)
 This page provides general information only and is not legal advice. Visit the canonical page above for the current version and case-specific review.

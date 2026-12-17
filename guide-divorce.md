@@ -4,8 +4,9 @@ description: "Key considerations for foreign residents navigating divorce in Kor
 language: "en"
 canonical_url: "https://klawoffice.kr/guide-divorce"
 alternate_language_url: "https://klawoffice.kr/ko/guide-divorce"
+alternate_language_url_ja: "https://klawoffice.kr/ja/guide-divorce"
 publisher: "K LAW OFFICE"
-date_modified: "2026-07-28"
+date_modified: "2026-12-17"
 ---
 
 Legal Guide · Family
@@ -59,13 +60,15 @@ This guide references the following official sources. International jurisdiction
 -   [Enforcement Decree of the Immigration Control Act — current marriage-based stay categories](https://www.law.go.kr/법령/출입국관리법시행령)
 -   [Supreme Court decision 2018Du66869 — marriage-based stay context](https://www.law.go.kr/LSW/precInfoP.do?precSeq=208746)
 
-### Need Assistance?
+### Your first email
 
-Divorce proceedings involving foreign nationals often require careful handling of cross-border legal issues. Early advice helps protect your position.
+Tell us where each spouse and any children live, and whether proceedings have started in Korea or elsewhere.
 
-[Email K Law Office](mailto:kim@klawoffice.kr?subject=Inquiry%20-%20Divorce)
+[Practice areas](/practice-areas/) · [About Donghyun Kim](/?lang=en#profile)
 
-All inquiries are handled with discretion.
+[Email K LAW OFFICE](mailto:kim@klawoffice.kr?subject=K%20LAW%20OFFICE%20inquiry) · kim@klawoffice.kr
+
+You can write in English. Please leave out ID numbers and attachments.
 
 ### Related Guides
 
@@ -78,5 +81,5 @@ This guide is for general informational purposes only and does not constitute le
 ---
 
 Source and current version: [K LAW OFFICE](https://klawoffice.kr/guide-divorce)
-Alternate language: [한국어](https://klawoffice.kr/ko/guide-divorce)
+Alternate language: [한국어](https://klawoffice.kr/ko/guide-divorce) · [日本語](https://klawoffice.kr/ja/guide-divorce)
 This page provides general information only and is not legal advice. Visit the canonical page above for the current version and case-specific review.

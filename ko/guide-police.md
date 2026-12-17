@@ -4,6 +4,7 @@ description: "경찰로부터 연락을 받았을 때 알아야 할 사항을 �
 language: "ko"
 canonical_url: "https://klawoffice.kr/ko/guide-police"
 alternate_language_url: "https://klawoffice.kr/guide-police"
+alternate_language_url_ja: "https://klawoffice.kr/ja/guide-police"
 publisher: "K LAW OFFICE"
 date_modified: "2026-12-17"
 ---
@@ -19,6 +20,10 @@ K LAW OFFICE 제공
 ## 경찰에서 연락이 오면 피의자인가요?
 
 경찰의 연락만으로 피의자 신분이 확정되지는 않습니다. 참고인, 고소인 또는 피해자로 연락을 받았을 수도 있으므로 먼저 연락을 받은 이유와 조사받을 때의 지위를 확인하세요.
+
+## 조사 전, 기억과 기록이 다르면 어떻게 정리하나요?
+
+거래일은 월요일로 기억하는데 계좌 내역에는 화요일로 표시될 수 있습니다. 약속한 날과 돈이 오간 날을 따로 적고, 각각을 뒷받침하는 문자와 이체 내역을 구분해 두세요. 확인되지 않은 부분은 억지로 날짜를 맞추지 말고 따로 표시합니다.
 
 ## 수사 이후에는 어떻게 되나요?
 
@@ -67,13 +72,15 @@ K LAW OFFICE 제공
 -   [형사소송법 현행 본문 — 체포·구속·신문·사건처리](https://www.law.go.kr/법령/형사소송법)
 -   [경찰청 범죄수사규칙 현행 본문](https://www.law.go.kr/행정규칙/\(경찰청\)범죄수사규칙)
 
-### 도움이 필요하신가요?
+### 문의 전에
 
-경찰로부터 연락을 받았거나 수사를 받고 있다면 초기 법률 상담을 통해 대응 전에 절차상 지위와 적용되는 권리를 확인할 수 있습니다.
+연락받은 날짜와 출석 예정일을 알려 주세요. 어떤 신분으로 조사받는지 아직 모르셔도 문의하실 수 있습니다.
 
-[이메일 문의](mailto:kim@klawoffice.kr?subject=Inquiry%20-%20Police%20Investigation)
+[형사 업무](/ko/practice-areas/#criminal) · [김동현 변호사 소개](/ko/#profile)
 
-모든 문의는 신중하게 처리합니다. 긴급한 경우 제목에 명시해 주세요.
+[이메일 문의](mailto:kim@klawoffice.kr?subject=K%20LAW%20OFFICE%20%EC%83%81%EB%8B%B4%20%EB%AC%B8%EC%9D%98) · kim@klawoffice.kr
+
+첫 메일에는 신분증이나 사건 서류 원본을 첨부하지 마세요.
 
 ### 관련 가이드
 
@@ -86,5 +93,5 @@ K LAW OFFICE 제공
 ---
 
 출처 및 최신 버전: [K LAW OFFICE](https://klawoffice.kr/ko/guide-police)
-다른 언어: [English](https://klawoffice.kr/guide-police)
+다른 언어: [English](https://klawoffice.kr/guide-police) · [日本語](https://klawoffice.kr/ja/guide-police)
 이 페이지는 일반적인 정보 제공 목적이며 법률 조언이 아닙니다. 최신 내용과 구체적인 사안의 검토는 위 원문 페이지에서 확인해 주시기 바랍니다.

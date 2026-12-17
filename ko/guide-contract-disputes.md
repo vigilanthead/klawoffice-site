@@ -4,8 +4,9 @@ description: "계약 이행, 대금·대여금, 손해배상, 계약 해제·해
 language: "ko"
 canonical_url: "https://klawoffice.kr/ko/guide-contract-disputes"
 alternate_language_url: "https://klawoffice.kr/guide-contract-disputes"
+alternate_language_url_ja: "https://klawoffice.kr/ja/guide-contract-disputes"
 publisher: "K LAW OFFICE"
-date_modified: "2026-08-10"
+date_modified: "2026-12-17"
 ---
 
 법률 가이드 · 민사
@@ -25,6 +26,12 @@ K LAW OFFICE 제공
 -   **계약의 변경:** 변경계약, 발주서, 견적서, 사양서, 메시지 및 반복된 거래 방식을 검토합니다. 합의 내용이 하나의 서명된 문서에만 담겨 있는 것은 아닐 수 있습니다.
 -   **이행과 채무불이행:** 이행된 부분과 지연·거절·미완료된 부분을 구분하고, 통지·검수·승인 또는 보완기간 부여가 필요했는지 확인합니다.
 -   **분쟁 해결 조항:** 준거법, 관할, 중재, 통지 및 해제·해지 조항을 절차 선택 전에 확인합니다.
+
+## 거래처가 대금을 미루는데, 거래를 계속해도 될까요?
+
+예를 들어 납품대금 1,000만 원 중 200만 원은 검수 문제로 다투고 나머지는 다음 달에 주겠다고 가정해 보겠습니다. 먼저 800만 원에 관해 상대방이 인정한 내용과 지급 약속을 확인합니다. 나머지 200만 원은 발주서와 검수 기록을 대조해 이견이 생긴 지점을 찾습니다.
+
+다음 납품일이 돈을 받기로 한 날보다 빠르다면 미수금이 얼마나 늘어날지도 계산합니다. 거래를 이어갈 때는 기존 계약상 납품 의무를 확인하고 선금이나 분할 지급을 협의할 수 있습니다. 약속이 반복해서 어긋난다면 조정이나 소송에 드는 시간과 비용, 실제로 회수할 가능성까지 비교합니다.
 
 ## 검토할 수 있는 청구와 대응
 
@@ -97,13 +104,15 @@ K LAW OFFICE 제공
 -   [중재법 현행 본문](https://www.law.go.kr/법령/중재법)
 -   [대한민국 법원 전자소송 안내](https://jifi.scourt.go.kr/judiciary/information/etrial/index.html)
 
-### 도움이 필요하신가요?
+### 문의 전에
 
-상대방의 의무 불이행이 현실화되었거나 대금이 지급되지 않고 있거나 관련 기한이 임박한 경우, 계약과 증거를 초기부터 검토하면 가능한 대응 방법을 정리하는 데 도움이 됩니다.
+상대방이 다투는 금액과 지급을 약속한 금액을 구분해 주세요. 거래를 계속하고 싶은지도 알려 주세요.
 
-[이메일 문의](mailto:kim@klawoffice.kr?subject=Inquiry%20-%20Contract%20and%20Payment%20Dispute)
+[민사 업무](/ko/practice-areas/#civil) · [김동현 변호사 소개](/ko/#profile)
 
-모든 문의는 신중하게 처리합니다.
+[이메일 문의](mailto:kim@klawoffice.kr?subject=K%20LAW%20OFFICE%20%EC%83%81%EB%8B%B4%20%EB%AC%B8%EC%9D%98) · kim@klawoffice.kr
+
+첫 메일에는 신분증이나 사건 서류 원본을 첨부하지 마세요.
 
 ### 관련 가이드
 
@@ -116,5 +125,5 @@ K LAW OFFICE 제공
 ---
 
 출처 및 최신 버전: [K LAW OFFICE](https://klawoffice.kr/ko/guide-contract-disputes)
-다른 언어: [English](https://klawoffice.kr/guide-contract-disputes)
+다른 언어: [English](https://klawoffice.kr/guide-contract-disputes) · [日本語](https://klawoffice.kr/ja/guide-contract-disputes)
 이 페이지는 일반적인 정보 제공 목적이며 법률 조언이 아닙니다. 최신 내용과 구체적인 사안의 검토는 위 원문 페이지에서 확인해 주시기 바랍니다.

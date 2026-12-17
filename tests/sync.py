@@ -1,4 +1,4 @@
-"""Synchronise the declared content revision and CSS hashes. No implicit 'today'."""
+"""Synchronise the declared content revision and asset hashes. No implicit 'today'."""
 from datetime import date
 from hashlib import sha256
 from pathlib import Path
@@ -25,13 +25,14 @@ xml=Path('sitemap.xml')
 sitemap=xml.read_text()
 llms=Path('llms.txt')
 catalog=llms.read_text()
-keys={c.name:sha256(c.read_bytes()).hexdigest()[:12] for c in Path('assets').glob('*.css')}
-for lang in ('','ko'):
+keys={c.name:sha256(c.read_bytes()).hexdigest()[:12] for c in Path('assets').iterdir()
+      if c.suffix=='.css' or c.name=='language.js'}
+for lang in ('','ko','ja'):
     root=Path(lang)
     for f in [root/'index.html',root/'legal-guides/index.html',root/'practice-areas/index.html',
               root/'privacy/index.html',*sorted(root.glob('guide-*.html'))]:
         src=f.read_text()
-        src=re.sub(r'(/assets/([\w-]+\.css))(?:\?v=[\w-]+)?(?=")',lambda m:m[1]+'?v='+keys[m[2]],src)
+        src=re.sub(r'(/assets/([\w-]+\.css|language\.js))(?:\?v=[\w-]+)?(?=")',lambda m:m[1]+'?v='+keys[m[2]],src)
         if f.parent.name=='privacy':
             update(f,src)
             continue
