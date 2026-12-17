@@ -29,6 +29,24 @@ const MARKDOWN_TO_CANONICAL = new Map(
   [...PAGE_REPRESENTATIONS].map(([canonicalPath, markdownPath]) => [markdownPath, canonicalPath]),
 );
 
+// Pages serves this repository from its root. Keep checks and engineering notes
+// out of the asset fallback, including Markdown that is not a public page.
+const PUBLIC_FILES = new Set([
+  "/robots.txt", "/sitemap.xml", "/llms.txt", "/favicon.ico",
+  ...MARKDOWN_TO_CANONICAL.keys(),
+]);
+for (const path of [...PAGE_REPRESENTATIONS.keys(), "/recovery/"]) {
+  PUBLIC_FILES.add(path);
+  PUBLIC_FILES.add(path.endsWith("/") ? path + "index.html" : path + ".html");
+  if (path !== "/") PUBLIC_FILES.add(path.endsWith("/") ? path.slice(0, -1) : path + "/");
+}
+
+function publicAsset(path) {
+  return PUBLIC_FILES.has(path) ||
+    /^\/assets\/[\w-]+\.(?:css|png|webp|avif|svg|woff2|jpg)$/.test(path) ||
+    /^\/recovery\/(?:main\.js|style\.css|stairs\.webp)$/.test(path);
+}
+
 function mediaQuality(accept, type) {
   let best = 0;
   for (const item of accept.split(",")) {
@@ -74,6 +92,9 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/api/recovery-contact") return handleCallback({request, env});
+    if (!publicAsset(url.pathname)) {
+      return new Response(null, {status: 404, headers: {"Cache-Control": "no-store"}});
+    }
     const canonicalPath = MARKDOWN_TO_CANONICAL.get(url.pathname) || url.pathname;
     const markdownPath = PAGE_REPRESENTATIONS.get(canonicalPath);
     const directMarkdown = MARKDOWN_TO_CANONICAL.has(url.pathname);
@@ -88,10 +109,18 @@ export default {
 
     const assetResponse = await env.ASSETS.fetch(assetRequest);
     const headers = new Headers(assetResponse.headers);
-    headers.set("Content-Signal", "search=yes, ai-input=yes, ai-train=yes");
+    const policyPage = /^\/(?:ko\/)?privacy(?:\/(?:index\.html)?)?$/.test(canonicalPath);
+    headers.set("Content-Signal", `search=${policyPage ? "no" : "yes"}, ai-input=yes, ai-train=yes`);
+    if (policyPage) headers.set("X-Robots-Tag", "noindex, follow");
 
-    if (url.pathname.startsWith("/assets/")) {
-      headers.set("Cache-Control", "public, max-age=31536000, immutable");
+    if (url.pathname.startsWith("/assets/") && assetResponse.ok) {
+      headers.set("Cache-Control", url.searchParams.has("v")
+        ? "public, max-age=31536000, immutable" : "public, max-age=86400, must-revalidate");
+    }
+    if (url.pathname.startsWith("/recovery/") || url.pathname === "/recovery") {
+      headers.set("Cache-Control", "no-cache");
+      headers.set("X-Robots-Tag", "noindex, nofollow");
+      headers.set("Content-Signal", "search=no, ai-input=no, ai-train=no");
     }
 
     if (markdownPath) {

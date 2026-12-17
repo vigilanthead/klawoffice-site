@@ -5,7 +5,7 @@ language: "en"
 canonical_url: "https://klawoffice.kr/"
 alternate_language_url: "https://klawoffice.kr/ko/"
 publisher: "K LAW OFFICE"
-date_modified: "2026-08-08"
+date_modified: "2026-12-17"
 ---
 
 K LAW OFFICE · Seoul, Republic of Korea
@@ -14,21 +14,21 @@ K LAW OFFICE · Seoul, Republic of Korea
 
 Korean legal counsel and representation for individuals and businesses in civil and criminal matters and dispute resolution. English support is available for cross-border matters.
 
-[Explore legal guides](/legal-guides/) [Contact K LAW OFFICE](mailto:kim@klawoffice.kr?subject=K%20LAW%20OFFICE%20inquiry)
-
--   Civil Litigation
--   Criminal Matters
--   Dispute Resolution
+[Explore legal guides](/legal-guides/) [Email us](mailto:kim@klawoffice.kr?subject=K%20LAW%20OFFICE%20inquiry)
 
 ![K LAW OFFICE — Civil & Criminal Litigation · Dispute Resolution](/assets/hero-main-dispute-resolution.png)
 
-[Start with your situation Korean Legal Guides →](/legal-guides/)
+## What are you dealing with in Korea?
 
-**Korean-qualified counsel**Advice grounded in Korean law and procedure
+- [I was contacted for questioning](/guide-police)
+- [My deposit or rent is in dispute](/guide-rent)
+- [I have a wage or dismissal problem](/guide-workplace)
 
-**English and Korean**Clear communication across borders
+**Korean-qualified counsel** Advice grounded in Korean law and procedure
 
-**Based in Seoul**Representation in the Korean legal system
+**English and Korean** Clear communication across borders
+
+**Based in Seoul** Representation in the Korean legal system
 
 K LAW OFFICE
 
@@ -70,7 +70,7 @@ Seoul, Republic of Korea
 -   Communications Officer, Korea Mediation Institute (KMI)
 -   Former Legal Advisor, National Office of Investigation, Korean National Police Agency
 
-Expertise
+Practice Areas
 
 ## Civil & Criminal Litigation · Dispute Resolution
 

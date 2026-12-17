@@ -16,7 +16,7 @@ How foreign tenants can protect their deposit and resolve disputes
 
 Presented by K LAW OFFICE
 
-## Understanding Korean Rental Structures
+## How do jeonse and wolse differ?
 
 Korea has two primary rental arrangements that differ from systems in many other countries.
 
