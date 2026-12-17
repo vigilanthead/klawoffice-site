@@ -26,13 +26,13 @@ sitemap=xml.read_text()
 llms=Path('llms.txt')
 catalog=llms.read_text()
 keys={c.name:sha256(c.read_bytes()).hexdigest()[:12] for c in Path('assets').iterdir()
-      if c.suffix=='.css' or c.name=='language.js'}
+      if c.suffix=='.css' or c.name in ('language.js','inquiry.js')}
 for lang in ('','ko','ja'):
     root=Path(lang)
     for f in [root/'index.html',root/'legal-guides/index.html',root/'practice-areas/index.html',
               root/'privacy/index.html',*sorted(root.glob('guide-*.html'))]:
         src=f.read_text()
-        src=re.sub(r'(/assets/([\w-]+\.css|language\.js))(?:\?v=[\w-]+)?(?=")',lambda m:m[1]+'?v='+keys[m[2]],src)
+        src=re.sub(r'(/assets/([\w-]+\.css|(?:language|inquiry)\.js))(?:\?v=[\w-]+)?(?=")',lambda m:m[1]+'?v='+keys[m[2]],src)
         if f.parent.name=='privacy':
             update(f,src)
             continue

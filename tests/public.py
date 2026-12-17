@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import json
 import re
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree
 
 BASE = 'https://klawoffice.kr'
@@ -25,20 +25,40 @@ class Document(HTMLParser):
         self.ld = []
         self.title = ''
         self.buffer = None
+        self.body = []
+        self.hidden = []
+        self.examples = []
+        self.in_example = False
         self.feed(source)
         self.close()
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         self.tags.append((tag, a))
+        # Metadata, scripts and hidden labels cannot stand in for the notice.
+        if tag in ('head','script','style','template','noscript') or (self.hidden and self.hidden[-1]==tag):
+            self.hidden.append(tag)
+        elif ('hidden' in a or a.get('aria-hidden') == 'true') and tag not in ('img','br','hr','input'):
+            self.hidden.append(tag)
+        if tag == 'p' and not self.hidden and 'mail-example' in a.get('class','').split():
+            self.examples.append('')
+            self.in_example = True
         if tag == 'title' or (tag == 'script' and a.get('type') == 'application/ld+json'):
             self.buffer = ''
 
     def handle_data(self, data):
+        if not self.hidden:
+            self.body.append(data)
+            if self.in_example:
+                self.examples[-1] += data
         if self.buffer is not None:
             self.buffer += data
 
     def handle_endtag(self, tag):
+        if self.hidden and self.hidden[-1] == tag:
+            self.hidden.pop()
+        if tag == 'p':
+            self.in_example = False
         if self.buffer is not None and tag in ('script', 'title'):
             if tag == 'title':
                 self.title = self.buffer.strip()
@@ -53,12 +73,41 @@ class Document(HTMLParser):
         return [a.get(key) for a in self.find(tag, **attrs)]
 
 
+def versioned_asset(d, name, expected=True):
+    links = d.values('script','src') if name.endswith('.js') else d.values('link','href',rel='stylesheet')
+    asset = '/assets/' + name
+    refs = [u for u in links if u and urlsplit(u).path == asset]
+    check(len(refs) == int(expected) and all(re.fullmatch(re.escape(asset)+r'\?v=[0-9a-f]{12}', u)
+                                             for u in refs), 'asset scope and version '+name)
+
+
+def japanese_contact(d, text, suffix):
+    markdown = text.split('---', 2)[-1]
+    notices = ('メールでのお問い合わせは日本語でも承ります。', 'ご相談は韓国語または英語で承ります。')
+    stale = ('韓国語または英語でお書き', '韓国語または英語で、出来事の順序',
+             '韓国語または英語で、これまでの経緯', 'お問い合わせ・ご相談は韓国語または英語',
+             'お問い合わせは韓国語または英語', '英語での記入例', 'I need to respond to a Korean court')
+    address = 'mailto:kim@klawoffice.kr'
+    inquiry = address + '?subject=K LAW OFFICE お問い合わせ'
+    for kind, copy, links in [('HTML', ''.join(d.body), d.values('a','href')),
+                              ('Markdown', markdown, re.findall(r'\]\(([^)]+)\)', markdown))]:
+        check(all(t in copy for t in notices), kind+' inquiry and consultation languages')
+        check(not any(t in copy for t in stale), kind+' obsolete inquiry instructions')
+        mail = {unquote(h) for h in links if h and h.lower().startswith('mailto:')}
+        check(inquiry in mail and mail <= {address, inquiry}, kind+' generic subject only, no body')
+    if suffix == '/' or suffix.startswith('/guide-'):
+        check(len(d.examples)==1 and re.search(r'[ぁ-んァ-ヶ]', d.examples[0]) and
+              d.examples[0].strip() in markdown, 'one matching Japanese email example')
+
+
 def route(f):
     return '/' + f.as_posix().removesuffix('index.html').removesuffix('.html')
 
 
 def target(url, kind):
     dest = urlsplit(urljoin(BASE + path, url))
+    if path != '/recovery/' and dest.hostname in ('klawoffice.kr','www.klawoffice.kr'):
+        check(not re.match(r'^/recovery(?:/|$)', unquote(dest.path)), 'unreleased center link')
     if dest.hostname != 'klawoffice.kr':
         return
     stats[kind] += 1
@@ -98,6 +147,8 @@ for path, d in docs.items():
         for attribute in ('href','src'):
             if a.get(attribute):
                 target(a[attribute], 'html')
+    for asset in ('inquiry.js', 'inquiry.css'):
+        versioned_asset(d, asset, lang == 'ja' and path not in private)
     if path == '/recovery/':
         continue
     check(d.values('link','href',rel='canonical')==[BASE+path], 'canonical')
@@ -107,8 +158,7 @@ for path, d in docs.items():
         if code != lang and code != 'x-default':
             dest = '/?lang=en' if url == '/' else url
             check(dest in d.values('a','href',lang=code), 'same-topic language switch '+code)
-    scripts = [src for src in d.values('script','src') if src and src.startswith('/assets/language.js')]
-    check(len(scripts)==1 and re.fullmatch(r'/assets/language\.js\?v=[0-9a-f]{12}', scripts[0]), 'language script')
+    versioned_asset(d, 'language.js')
     md = f.with_suffix('.md')
     link = '/'+md.as_posix()
     check(d.values('link','href',type='text/markdown')==[BASE+link], 'Markdown link')
@@ -119,6 +169,8 @@ for path, d in docs.items():
         target(url,'md')
     if path in private:
         continue
+    if lang == 'ja':
+        japanese_contact(d, text, suffix)
     stats['public'] += 1
     fm = dict(re.findall(r'^([a-z_]+): "(.+)"$',text,re.M))
     check(fm.get('title')==d.title and fm.get('language')==lang,'Markdown title/language')

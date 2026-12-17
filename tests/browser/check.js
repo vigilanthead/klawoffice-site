@@ -142,6 +142,61 @@ async function closeDialog() {
   await until(() => !field('title'), '대화상자 닫기')
 }
 
+// AC-07. Keep every copy in this frame's memory. Rejection must leave
+// selectable content and a working button, without opening a mail client.
+async function japaneseInquiry(path) {
+  const win = frame.contentWindow
+  const nav = win.navigator
+  const previous = Object.getOwnPropertyDescriptor(nav, 'clipboard')
+  const draft = query('details.mail-draft')
+  const wasOpen = draft?.open
+  const inside = el => visible(el) && el.getBoundingClientRect().left >= 0 &&
+    el.getBoundingClientRect().right <= win.innerWidth
+  async function checkCopy(selector, expected) {
+    const button = query('button.' + selector)
+    ensure(inside(button) && button.tabIndex >= 0, selector + ' 버튼 접근')
+    const status = button.parentElement.querySelector('[role="status"]')
+    ensure(status, selector + ' 결과 영역')
+    for (const denied of [true, false]) {
+      const writes = []
+      const clipboard = {async writeText(value) {
+        writes.push(value)
+        if (denied) throw new win.DOMException('Test only', 'NotAllowedError')
+      }}
+      Object.defineProperty(nav, 'clipboard', {configurable:true, value:clipboard})
+      await activate(button)
+      ensure(writes.length === 1 && writes[0] === expected, selector + ' 복사 대상')
+      const marker = denied ? '選択' : 'コピーしました'
+      await until(() => status.textContent.includes(marker), selector + ' ' + marker)
+      ensure(visible(status) && inside(button) && !button.disabled && overflow() <= 0, selector + ' 결과 및 재시도')
+      if (denied) ensure(win.getSelection().toString().trim() === expected, selector + ' 수동 복사 선택')
+    }
+  }
+  try {
+    const text = doc().body.innerText
+    ensure(text.includes('メールでのお問い合わせは日本語でも承ります。') &&
+      text.includes('ご相談は韓国語または英語で承ります。'), '문의 및 상담 언어 안내')
+    await checkCopy('copy-address', 'kim@klawoffice.kr')
+    if (path.startsWith('/ja/guide-')) {
+      const summary = query('details.mail-draft > summary')
+      ensure(inside(summary) && summary.tabIndex >= 0, '예시 열기 접근')
+      if (!draft.open) await activate(summary)
+      ensure(draft.open && overflow() <= 0, '예시를 펼쳤을 때의 표시')
+    }
+    if (draft || path === '/ja/') {
+      const example = query('p.mail-example')
+      ensure(inside(example) && example.innerText.trim(), '일본어 예시 표시')
+      await checkCopy('copy-example', example.textContent.trim())
+    }
+  } finally {
+    if (previous) Object.defineProperty(nav, 'clipboard', previous)
+    else delete nav.clipboard
+    win.getSelection().removeAllRanges()
+    if (draft) draft.open = wasOpen
+    win.scrollTo({top:0, left:0, behavior:'instant'})
+  }
+}
+
 // Exercise each visible language link rather than manufacturing a preference.
 // Returning via /?auto must replay the choice, even when it matches the browser.
 async function languageFlow(counts) {
@@ -300,8 +355,11 @@ async function run() {
       for (const width of widths) {
         resize(width)
         await doc().fonts.ready
-        try { checkPage(path, width) }
-        catch (e) { errors.push(path + ' ' + width + 'px · ' + e.message) }
+        try {
+          checkPage(path, width)
+          if (path.startsWith('/ja/') && path !== '/ja/privacy/' && [320,390,1366].includes(width))
+            await japaneseInquiry(path)
+        } catch (e) { errors.push(path + ' ' + width + 'px · ' + e.message) }
         counts[homeEdges.includes(width) ? 'edges' : 'screens']++
       }
     }

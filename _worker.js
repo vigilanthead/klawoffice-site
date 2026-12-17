@@ -21,7 +21,7 @@ const MARKDOWN_TO_CANONICAL = new Map(
 // Pages serves this repository from its root. Keep checks and engineering notes
 // out of the asset fallback, including Markdown that is not a public page.
 const PUBLIC_FILES = new Set([
-  "/robots.txt", "/sitemap.xml", "/llms.txt", "/favicon.ico", "/assets/language.js",
+  "/robots.txt", "/sitemap.xml", "/llms.txt", "/favicon.ico", "/assets/language.js", "/assets/inquiry.js",
   ...MARKDOWN_TO_CANONICAL.keys(),
 ]);
 for (const path of [...PAGE_REPRESENTATIONS.keys(), "/recovery/"]) {

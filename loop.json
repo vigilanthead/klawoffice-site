@@ -1,6 +1,6 @@
 {
   "scope": "product",
-  "change": "klaw-languages-20261217",
+  "change": "klaw-ja-inquiries-20261217",
   "risk": "high",
   "sources": [
     "_worker.js",
@@ -94,6 +94,15 @@
       "checks": [
         "language",
         "public",
+        "browser"
+      ]
+    },
+    {
+      "id": "AC-07",
+      "expect": "일본어 메일 문의, 한국어·영어 상담 구분, 문례와 주소 복사 및 거절 시 직접 선택",
+      "checks": [
+        "public",
+        "sync",
         "browser"
       ]
     }

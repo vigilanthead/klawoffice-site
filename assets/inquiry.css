@@ -1,0 +1,48 @@
+/* Japanese email examples and copy feedback. The text remains usable without JS. */
+.mail-draft {
+  margin: 12px 0 0;
+  border-block-start: 1px solid #d5dfdf;
+}
+.mail-draft summary,
+.copy-controls button {
+  color: #175b54;
+  min-height: 42px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: .875rem;
+  line-height: 1.55;
+  padding: 10px 0;
+}
+.mail-draft summary:focus-visible,
+.copy-controls button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px }
+.mail-draft .mail-example,
+.card .mail-example { line-height: 1.9; margin: 0; user-select: text; overflow-wrap: anywhere }
+.copy-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  margin-bottom: 8px;
+}
+.copy-controls button {
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.copy-controls button:hover { text-decoration-thickness: 2px }
+.copy-controls [role=status] { font-size: .82rem; line-height: 1.65 }
+.copy-controls [role=status]:empty { width: 0 }
+.mail-destination { flex: 0 0 100%; margin-top: 12px; overflow-wrap: anywhere }
+.mail-destination .copy-controls button { color: inherit }
+.note-actions .mail-destination { text-align: right }
+.note-actions .copy-controls { justify-content: flex-end }
+.guide-page .inquiry-address { margin: 13px 0 0 }
+.inquiry-address + .copy-controls { justify-content: center }
+.guide-page .sidebar-notice { margin: 4px 0 12px }
+.guide-page .related-links { margin-top: 0 }
+@media (max-width:940px) {
+  .note-actions .mail-destination { text-align: left }
+  .note-actions .copy-controls { justify-content: flex-start }
+}
