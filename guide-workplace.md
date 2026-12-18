@@ -1,12 +1,12 @@
 ---
-title: "Workplace Disputes in Korea — K LAW OFFICE"
-description: "Rights and remedies for foreign workers in Korea facing unfair dismissal, unpaid wages, or workplace harassment."
+title: "Unpaid Wages and Dismissal in Korea for Foreign Workers — K LAW OFFICE"
+description: "Find out what to check about your employment status, workplace size, pay records and dismissal notice before seeking help with a labor dispute in Korea."
 language: "en"
 canonical_url: "https://klawoffice.kr/guide-workplace"
 alternate_language_url: "https://klawoffice.kr/ko/guide-workplace"
 alternate_language_url_ja: "https://klawoffice.kr/ja/guide-workplace"
 publisher: "K LAW OFFICE"
-date_modified: "2026-12-17"
+date_modified: "2026-12-18"
 ---
 
 Legal Guide · Civil
@@ -17,9 +17,9 @@ Rights and remedies for foreign workers facing unfair treatment or unpaid wages
 
 Presented by K LAW OFFICE
 
-## Do Korean Labor Laws Apply to Foreign Workers?
+## I work in Korea as a foreign national. Can I challenge unpaid wages or dismissal?
 
-In principle, workers in Korea are protected without discrimination based on nationality when the relationship falls within the relevant labor statute. However, some Labor Standards Act provisions and remedies depend on matters such as workplace size and worker status, so the scope must be checked for each issue.
+Foreign workers in Korea can seek help with unpaid wages or dismissal. Korean law prohibits discrimination based on nationality in working conditions. The rules and remedies available in your case depend on whether you qualify as an employee, the size of the workplace and the issue involved.
 
 ## Unpaid Wages and Severance
 

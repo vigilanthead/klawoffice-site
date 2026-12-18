@@ -1,12 +1,12 @@
 ---
-title: "Divorce for Foreign Residents in Korea — K LAW OFFICE"
-description: "Key considerations for foreign residents navigating divorce in Korea, including jurisdiction, custody, and asset division."
+title: "International Divorce in Korea for Foreign Residents — K LAW OFFICE"
+description: "Find out how citizenship and residence affect where to file for divorce, and what to consider about children, property and your immigration status in Korea."
 language: "en"
 canonical_url: "https://klawoffice.kr/guide-divorce"
 alternate_language_url: "https://klawoffice.kr/ko/guide-divorce"
 alternate_language_url_ja: "https://klawoffice.kr/ja/guide-divorce"
 publisher: "K LAW OFFICE"
-date_modified: "2026-12-17"
+date_modified: "2026-12-18"
 ---
 
 Legal Guide · Family
@@ -17,9 +17,11 @@ Key considerations for foreigners navigating divorce proceedings in Korea
 
 Presented by K LAW OFFICE
 
-## Can Korean Courts Handle Your Divorce?
+## My spouse lives abroad. Can I file for divorce in Korea?
 
-International jurisdiction is determined under the specific connecting factors in Korea's Private International Act, including defined combinations of the spouses' nationality and habitual residence and, in some cases, a minor child's habitual residence. One spouse's Korean nationality or the couple's presence in Korea does not by itself resolve every case. The law that governs the divorce is a separate question from which court has jurisdiction.
+A Korean court may have jurisdiction even if one spouse lives abroad. Under Korea’s Private International Act, the answer depends on factors such as both spouses’ nationalities and where they normally live (habitual residence), sometimes including where a minor child lives. One spouse’s Korean nationality or a stay in Korea alone does not settle the question in every case.
+
+Which country’s law applies to the divorce is a separate question.
 
 ## Types of Divorce in Korea
 

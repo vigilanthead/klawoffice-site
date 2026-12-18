@@ -1,12 +1,12 @@
 ---
-title: "이혼 — K LAW OFFICE"
-description: "이혼 절차를 시작하기 전과 시작한 이후 알아야 할 주요 사항을 안내합니다."
+title: "국제이혼의 한국 법원 관할과 재산분할·양육권 — K LAW OFFICE"
+description: "배우자가 해외에 거주할 때 한국에서 이혼소송을 할 수 있는지 판단하는 기준과 재산분할, 자녀 양육, 체류자격에 미치는 영향을 살펴봅니다."
 language: "ko"
 canonical_url: "https://klawoffice.kr/ko/guide-divorce"
 alternate_language_url: "https://klawoffice.kr/guide-divorce"
 alternate_language_url_ja: "https://klawoffice.kr/ja/guide-divorce"
 publisher: "K LAW OFFICE"
-date_modified: "2026-12-17"
+date_modified: "2026-12-18"
 ---
 
 법률 가이드 · 가사
@@ -17,9 +17,11 @@ date_modified: "2026-12-17"
 
 K LAW OFFICE 제공
 
-## 한국 법원이 국제 이혼 사건을 다룰 수 있나요?
+## 배우자가 해외에 살고 있어도 한국에서 이혼소송을 할 수 있나요?
 
-국제재판관할은 국제사법이 정한 구체적인 연결점에 따라 판단합니다. 부부의 국적과 일상거소의 조합, 미성년 자녀의 일상거소 등이 사안별로 문제될 수 있으며, 배우자 한 명이 한국인이거나 부부가 한국에 머문다는 사실만으로 모든 사건의 관할이 정해지는 것은 아닙니다. 어느 나라의 법을 적용할지는 재판관할과 별도의 문제입니다.
+배우자가 해외에 거주하더라도 한국 법원에서 이혼소송을 할 수 있는 경우가 있습니다. 한쪽이 한국인이거나 부부가 한국에 머문다는 사실만으로 판단하기는 어렵습니다. 국제사법에 따라 부부의 국적과 일상거소(생활의 근거지)를 함께 살피고, 경우에 따라 미성년 자녀의 일상거소도 확인합니다.
+
+한국 법원에서 재판할 수 있는지와 이혼에 어느 나라의 법을 적용할지는 별개의 문제입니다.
 
 ## 이혼 유형
 

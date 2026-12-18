@@ -1,12 +1,12 @@
 ---
-title: "계약·대금 및 손해배상 분쟁 — K LAW OFFICE"
-description: "계약 이행, 대금·대여금, 손해배상, 계약 해제·해지 및 관련 민사절차를 검토할 때 확인해야 할 사항을 안내합니다."
+title: "계약대금 미지급과 손해배상 청구 절차 — K LAW OFFICE"
+description: "거래처가 대금을 미룰 때 계약서와 검수 기록에서 확인할 사항, 내용증명의 효력, 지급명령과 민사소송의 차이를 살펴봅니다."
 language: "ko"
 canonical_url: "https://klawoffice.kr/ko/guide-contract-disputes"
 alternate_language_url: "https://klawoffice.kr/guide-contract-disputes"
 alternate_language_url_ja: "https://klawoffice.kr/ja/guide-contract-disputes"
 publisher: "K LAW OFFICE"
-date_modified: "2026-12-17"
+date_modified: "2026-12-18"
 ---
 
 법률 가이드 · 민사
@@ -17,9 +17,9 @@ date_modified: "2026-12-17"
 
 K LAW OFFICE 제공
 
-## 무엇을 먼저 확인해야 하나요?
+## 거래처에서 납품대금을 주지 않습니다. 무엇부터 확인해야 하나요?
 
-단지 대금이 지급되지 않았다는 사정만으로 결론을 내리기보다 계약 내용, 당사자의 실제 이행 경과, 주고받은 의사표시와 확보된 증거를 함께 살펴야 합니다.
+먼저 계약서에서 대금 지급일과 검수 등 지급 조건을 확인하세요. 납품 내역과 주고받은 메시지를 대조해 거래처가 지급을 미루는 금액과 하자 등을 이유로 다투는 금액을 구분해 두면 대응 방법을 정하는 데 도움이 됩니다.
 
 -   **당사자와 권한:** 계약 당사자의 정확한 명칭과 법인 여부, 회사를 대신하여 서명하거나 의사표시를 한 사람의 권한을 확인합니다.
 -   **약정한 의무:** 각 당사자가 무엇을 언제까지 납품·수행·승인하거나 지급하기로 하였는지 확인합니다.

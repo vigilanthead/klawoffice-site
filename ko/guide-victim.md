@@ -1,12 +1,12 @@
 ---
-title: "범죄 피해를 입었을 때 — K LAW OFFICE"
-description: "범죄 피해자가 알아야 할 권리와 형사 절차를 안내합니다."
+title: "범죄 피해 직후 신고와 피해자 보호·손해배상 — K LAW OFFICE"
+description: "범죄 피해를 입었을 때 112 신고와 증거 보존, 추가 피해를 막기 위한 안전조치, 수사 과정의 권리와 손해배상 절차를 안내합니다."
 language: "ko"
 canonical_url: "https://klawoffice.kr/ko/guide-victim"
 alternate_language_url: "https://klawoffice.kr/guide-victim"
 alternate_language_url_ja: "https://klawoffice.kr/ja/guide-victim"
 publisher: "K LAW OFFICE"
-date_modified: "2026-12-17"
+date_modified: "2026-12-18"
 ---
 
 법률 가이드 · 형사
@@ -16,6 +16,10 @@ date_modified: "2026-12-17"
 피해자가 알아야 할 권리와 형사 절차
 
 K LAW OFFICE 제공
+
+## 범죄 피해를 입었습니다. 지금 무엇부터 해야 하나요?
+
+지금 위험하다면 안전한 곳에서 곧바로 112에 신고하세요. 안전이 확보되면 피해 사실을 보여 주는 메시지와 사진, 진료기록을 보관하세요. 추가 피해가 우려된다면 수사기관에 안전조치를 요청할 수 있습니다.
 
 ## 범죄 피해자는 어떤 권리를 행사할 수 있나요?
 

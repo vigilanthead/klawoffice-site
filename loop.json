@@ -1,6 +1,6 @@
 {
   "scope": "product",
-  "change": "klaw-ja-inquiries-20261217",
+  "change": "klaw-guide-answers-20261218",
   "risk": "high",
   "sources": [
     "_worker.js",
@@ -98,6 +98,11 @@
       ]
     },
     {
+      "id": "AC-08",
+      "expect": "법률 가이드 첫 질문과 답변, 검색·공유 설명, 관련 안내의 언어별 원문 일치",
+      "checks": ["answers", "sync", "public", "browser"]
+    },
+    {
       "id": "AC-07",
       "expect": "일본어 메일 문의, 한국어·영어 상담 구분, 문례와 주소 복사 및 거절 시 직접 선택",
       "checks": [
@@ -108,6 +113,12 @@
     }
   ],
   "checks": [
+    {
+      "id": "answers",
+      "argv": ["{python}", "-B", "tests/answers.py"],
+      "success": "LOOP_OK ANSWERS",
+      "timeout": 30
+    },
     {
       "id": "sync",
       "argv": [

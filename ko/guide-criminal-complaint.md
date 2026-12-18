@@ -1,12 +1,12 @@
 ---
-title: "고소·고발 — K LAW OFFICE"
-description: "고소 절차와 수사 및 재판 과정에서 예상할 수 있는 사항을 안내합니다."
+title: "고소와 고발의 차이, 고소장 작성과 접수 절차 — K LAW OFFICE"
+description: "경찰에 신고한 뒤 고소가 필요한지 판단할 때 확인할 사항과 고소할 수 있는 사람, 고소기간, 증거 준비 및 접수 후 절차를 안내합니다."
 language: "ko"
 canonical_url: "https://klawoffice.kr/ko/guide-criminal-complaint"
 alternate_language_url: "https://klawoffice.kr/guide-criminal-complaint"
 alternate_language_url_ja: "https://klawoffice.kr/ja/guide-criminal-complaint"
 publisher: "K LAW OFFICE"
-date_modified: "2026-12-17"
+date_modified: "2026-12-18"
 ---
 
 법률 가이드 · 형사
@@ -17,9 +17,11 @@ date_modified: "2026-12-17"
 
 K LAW OFFICE 제공
 
-## 고소란?
+## 경찰에 피해 사실을 신고하면 고소한 것으로 처리되나요?
 
-고소는 피해자 또는 법률상 고소권자가 가해자에 대한 수사와 기소를 요청하는 의사표시입니다. 제3자가 제기하는 고발과 구별됩니다. 명확한 고소장은 범죄사실, 시간 순서와 증거를 파악하는 데 도움이 되지만 기소나 특정 결과를 보장하지는 않습니다.
+경찰에 피해 사실을 신고했다고 해서 언제나 고소로 처리되는 것은 아닙니다. 고소는 피해자 등 고소권자가 수사기관에 범죄 사실을 알리고 가해자의 처벌을 요구하는 의사표시입니다.
+
+고소는 제3자가 하는 고발과 구별됩니다. 고소장에 사건의 경위와 증거를 시간순으로 정리하면 사실관계를 파악하는 데 도움이 되지만, 고소만으로 기소나 특정 결과가 보장되지는 않습니다.
 
 ## 고소할 수 있는 사람
 

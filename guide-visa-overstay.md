@@ -1,12 +1,12 @@
 ---
-title: "Visa Overstay in Korea — K LAW OFFICE"
-description: "How Korean immigration law addresses visa overstay, including possible enforcement, departure measures, and future entry restrictions."
+title: "Visa Overstay in Korea and Your Permitted Stay — K LAW OFFICE"
+description: "Check the date your permission to stay in Korea ends, how it differs from visa validity and what to review if you may have overstayed."
 language: "en"
 canonical_url: "https://klawoffice.kr/guide-visa-overstay"
 alternate_language_url: "https://klawoffice.kr/ko/guide-visa-overstay"
 alternate_language_url_ja: "https://klawoffice.kr/ja/guide-visa-overstay"
 publisher: "K LAW OFFICE"
-date_modified: "2026-12-17"
+date_modified: "2026-12-18"
 ---
 
 Legal Guide · Immigration
@@ -17,9 +17,9 @@ Legal consequences and possible paths forward
 
 Presented by K LAW OFFICE
 
-## What Is a Visa Overstay?
+## My Korean visa is still valid. Could I have overstayed?
 
-A visa overstay occurs when a foreign national remains in Korea after the authorized period of stay expires. The visa used to enter Korea and the current status and period of stay are different concepts, so confirm the expiry date shown in the immigration record rather than relying only on the visa label.
+An overstay is possible even if your entry visa is still valid. Check the date your authorized period of stay (체류기간) ends in your Korean immigration record. Staying in Korea beyond that period counts as an overstay.
 
 ## Possible Legal Consequences
 

@@ -1,12 +1,12 @@
 ---
-title: "Being a Crime Victim in Korea — K LAW OFFICE"
-description: "What foreign crime victims should know about their rights and the Korean criminal process."
+title: "Reporting a Crime and Getting Victim Support in Korea — K LAW OFFICE"
+description: "How to contact police in Korea, request an interpreter, preserve evidence and check what protection or compensation may be available to you."
 language: "en"
 canonical_url: "https://klawoffice.kr/guide-victim"
 alternate_language_url: "https://klawoffice.kr/ko/guide-victim"
 alternate_language_url_ja: "https://klawoffice.kr/ja/guide-victim"
 publisher: "K LAW OFFICE"
-date_modified: "2026-12-17"
+date_modified: "2026-12-18"
 ---
 
 Legal Guide · Criminal
@@ -16,6 +16,10 @@ Legal Guide · Criminal
 What foreign victims should know about their rights and the criminal process
 
 Presented by K LAW OFFICE
+
+## I have just been the victim of a crime in Korea. What should I do first?
+
+If you are in immediate danger in Korea, call the police on 112 as soon as you can do so safely. Once you are safe, keep relevant messages, photographs and medical records. If you need an interpreter, ask for one before giving a formal statement.
 
 ## What rights do crime victims have in Korea?
 

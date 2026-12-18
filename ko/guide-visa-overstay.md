@@ -1,12 +1,12 @@
 ---
-title: "비자 초과 체류(외국 국적 보유자의 경우) — K LAW OFFICE"
-description: "허용된 체류 기간을 초과하여 대한민국에 체류하는 경우 알아야 할 사항을 안내합니다."
+title: "외국인 체류기간 만료일 확인과 초과 체류 대응 — K LAW OFFICE"
+description: "비자 유효기간과 한국에서 허가받은 체류기간의 차이, 초과 체류가 의심될 때 확인할 기록과 자진출국 관련 유의사항을 안내합니다."
 language: "ko"
 canonical_url: "https://klawoffice.kr/ko/guide-visa-overstay"
 alternate_language_url: "https://klawoffice.kr/guide-visa-overstay"
 alternate_language_url_ja: "https://klawoffice.kr/ja/guide-visa-overstay"
 publisher: "K LAW OFFICE"
-date_modified: "2026-12-17"
+date_modified: "2026-12-18"
 ---
 
 법률 가이드 · 체류
@@ -17,9 +17,9 @@ date_modified: "2026-12-17"
 
 K LAW OFFICE 제공
 
-## 비자 초과 체류란?
+## 비자 유효기간이 남아 있어도 초과 체류가 될 수 있나요?
 
-초과 체류는 허가받은 체류기간이 지난 뒤에도 대한민국에 머무르는 경우를 말합니다. 입국할 때 사용한 비자와 현재의 체류자격·체류기간은 서로 다른 개념이므로, 비자 명칭만 보지 말고 출입국 기록상 만료일을 확인해야 합니다.
+비자 유효기간이 남아 있어도 한국에서 허가받은 체류기간을 넘겨 머물면 초과 체류에 해당할 수 있습니다. 입국에 사용한 비자의 유효기간과 체류기간은 서로 다르므로 출입국 기록에서 현재 체류자격과 체류기간 만료일을 확인하세요.
 
 ## 가능한 법적 결과
 

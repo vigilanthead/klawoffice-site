@@ -1,12 +1,12 @@
 ---
-title: "경찰 조사 — K LAW OFFICE"
-description: "경찰로부터 연락을 받았을 때 알아야 할 사항을 안내합니다."
+title: "경찰 조사 출석 요구를 받았을 때 확인할 사항 — K LAW OFFICE"
+description: "경찰에서 출석을 요청했을 때 피의자와 참고인의 차이, 조사 전에 확인할 사항, 진술거부권과 변호인 참여에 관해 안내합니다."
 language: "ko"
 canonical_url: "https://klawoffice.kr/ko/guide-police"
 alternate_language_url: "https://klawoffice.kr/guide-police"
 alternate_language_url_ja: "https://klawoffice.kr/ja/guide-police"
 publisher: "K LAW OFFICE"
-date_modified: "2026-12-17"
+date_modified: "2026-12-18"
 ---
 
 법률 가이드 · 형사
@@ -17,9 +17,9 @@ date_modified: "2026-12-17"
 
 K LAW OFFICE 제공
 
-## 경찰에서 연락이 오면 피의자인가요?
+## 경찰에서 조사를 받으러 오라고 합니다. 제가 피의자인가요?
 
-경찰의 연락만으로 피의자 신분이 확정되지는 않습니다. 참고인, 고소인 또는 피해자로 연락을 받았을 수도 있으므로 먼저 연락을 받은 이유와 조사받을 때의 지위를 확인하세요.
+경찰의 출석 요청만으로는 피의자인지 알 수 없습니다. 참고인이나 고소인, 피해자로서 조사를 요청받을 수도 있습니다. 담당 수사관에게 어떤 사건으로 연락했는지, 어떤 신분으로 출석해야 하는지 먼저 물어보세요.
 
 ## 조사 전, 기억과 기록이 다르면 어떻게 정리하나요?
 

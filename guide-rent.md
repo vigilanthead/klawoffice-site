@@ -1,12 +1,12 @@
 ---
-title: "Rent Disputes in Korea — K LAW OFFICE"
-description: "How foreign tenants in Korea can protect their deposit and resolve common rent disputes."
+title: "Getting Your Rental Deposit Back in Korea — K LAW OFFICE"
+description: "If your landlord has not returned your jeonse or wolse deposit, check your lease dates, address registration and options before you move or leave Korea."
 language: "en"
 canonical_url: "https://klawoffice.kr/guide-rent"
 alternate_language_url: "https://klawoffice.kr/ko/guide-rent"
 alternate_language_url_ja: "https://klawoffice.kr/ja/guide-rent"
 publisher: "K LAW OFFICE"
-date_modified: "2026-12-17"
+date_modified: "2026-12-18"
 ---
 
 Legal Guide · Civil
@@ -16,6 +16,10 @@ Legal Guide · Civil
 How foreign tenants can protect their deposit and resolve disputes
 
 Presented by K LAW OFFICE
+
+## My landlord in Korea has not returned my deposit. Can I move out?
+
+Before handing back the keys or changing your registered address, check how moving could affect your deposit protection. If the lease has ended and the deposit is still unpaid, you may be able to apply for a leasehold registration order (임차권등기명령). If you rely on that procedure, confirm that registration is complete before moving out or changing your registered address.
 
 ## How do jeonse and wolse differ?
 
@@ -58,7 +62,7 @@ An attorney can review your lease agreement, advise on whether your deposit is a
 
 ## Related Issues
 
--   [Workplace Disputes](/guide-workplace)
+-   [Contract and Payment Disputes in Korea](/guide-contract-disputes)
 -   [Fraud / Criminal Complaint](/guide-criminal-complaint)
 
 ## Official sources
@@ -81,7 +85,7 @@ You can write in English. Please leave out ID numbers and attachments.
 
 ### Related Guides
 
-[Workplace Disputes in Korea](/guide-workplace) [Filing a Criminal Complaint](/guide-criminal-complaint) [All Guides](/legal-guides/)
+[Contract and Payment Disputes in Korea](/guide-contract-disputes) [Filing a Criminal Complaint](/guide-criminal-complaint) [All Guides](/legal-guides/)
 
 © 2026 K LAW OFFICE
 

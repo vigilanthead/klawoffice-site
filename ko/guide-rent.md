@@ -1,12 +1,12 @@
 ---
-title: "임대차 분쟁 — K LAW OFFICE"
-description: "전세금과 보증금을 안전하게 확보하고 임대차 분쟁을 마무리하는 방법을 안내합니다."
+title: "전세·월세 보증금 반환이 늦어질 때 이사 전 확인사항 — K LAW OFFICE"
+description: "보증금을 돌려받기 전에 이사해야 한다면 계약 종료일과 임차권등기 완료 여부를 확인하세요. 전입신고와 확정일자의 효력, 반환 청구 절차를 안내합니다."
 language: "ko"
 canonical_url: "https://klawoffice.kr/ko/guide-rent"
 alternate_language_url: "https://klawoffice.kr/guide-rent"
 alternate_language_url_ja: "https://klawoffice.kr/ja/guide-rent"
 publisher: "K LAW OFFICE"
-date_modified: "2026-12-17"
+date_modified: "2026-12-18"
 ---
 
 법률 가이드 · 민사
@@ -16,6 +16,10 @@ date_modified: "2026-12-17"
 임차인이 보증금을 보전하고 분쟁을 해결하는 방법
 
 K LAW OFFICE 제공
+
+## 전세나 월세 보증금을 돌려받기 전에 이사해도 될까요?
+
+집을 비우거나 주소를 옮기기 전에 보증금 보호에 어떤 영향이 있는지 확인하세요. 임대차가 끝났는데도 보증금을 돌려받지 못했다면 임차권등기명령을 신청할 수 있습니다. 이 절차로 기존 권리를 유지하려면 신청에 그치지 말고 임차권등기가 실제로 완료됐는지 확인한 뒤 이사하세요.
 
 ## 전세와 월세는 어떻게 다른가요?
 
@@ -54,7 +58,7 @@ K LAW OFFICE 제공
 
 ## 관련 쟁점
 
--   [직장 내 분쟁](/ko/guide-workplace)
+-   [계약·대금 및 손해배상 분쟁](/ko/guide-contract-disputes)
 -   [사기·형사 고소](/ko/guide-criminal-complaint)
 
 ## 공식 자료
@@ -77,7 +81,7 @@ K LAW OFFICE 제공
 
 ### 관련 가이드
 
-[직장 내 분쟁](/ko/guide-workplace) [고소 · 고발](/ko/guide-criminal-complaint) [모든 가이드 보기](/ko/legal-guides/)
+[계약·대금 및 손해배상 분쟁](/ko/guide-contract-disputes) [고소 · 고발](/ko/guide-criminal-complaint) [모든 가이드 보기](/ko/legal-guides/)
 
 © 2026 K LAW OFFICE
 

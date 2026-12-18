@@ -1,12 +1,12 @@
 ---
-title: "직장 내 분쟁 — K LAW OFFICE"
-description: "부당 대우 또는 임금 체불을 겪는 근로자의 권리와 구제 방법을 안내합니다."
+title: "임금 체불·퇴직금과 부당해고 대응 방법 — K LAW OFFICE"
+description: "임금이나 퇴직금을 받지 못했거나 해고 통보를 받았다면 근로자성, 사업장 규모와 신청 기한을 확인하세요. 노동청 진정과 노동위원회 구제 절차를 안내합니다."
 language: "ko"
 canonical_url: "https://klawoffice.kr/ko/guide-workplace"
 alternate_language_url: "https://klawoffice.kr/guide-workplace"
 alternate_language_url_ja: "https://klawoffice.kr/ja/guide-workplace"
 publisher: "K LAW OFFICE"
-date_modified: "2026-12-17"
+date_modified: "2026-12-18"
 ---
 
 법률 가이드 · 민사
@@ -17,9 +17,11 @@ date_modified: "2026-12-17"
 
 K LAW OFFICE 제공
 
-## 어떤 경우에 노동법이 적용되나요?
+## 작은 회사에서 임금을 못 받거나 해고됐다면 어떻게 대응하나요?
 
-근로관계가 관련 노동법령의 적용 범위에 들어오면 원칙적으로 국적을 이유로 차별받지 않고 보호받습니다. 다만 일부 근로기준법 규정과 구제절차는 사업장 규모와 근로자성 등에 따라 적용 범위가 달라질 수 있으므로 쟁점별 확인이 필요합니다.
+임금 체불은 관할 노동청에 진정하는 방법을 검토할 수 있습니다. 부당해고에 대한 노동위원회 구제 절차는 통상 상시 근로자 5명 이상인 사업장에 적용되므로, 근로자에 해당하는지와 상시 근로자 수를 함께 확인하세요.
+
+근로기준법은 근로조건에 관해 국적을 이유로 차별하는 것을 금지합니다. 다만 적용되는 규정과 이용 가능한 구제 절차는 쟁점에 따라 달라질 수 있습니다.
 
 ## 임금 체불 및 퇴직금
 

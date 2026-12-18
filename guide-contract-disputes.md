@@ -1,12 +1,12 @@
 ---
-title: "Contract and Payment Disputes in Korea — K LAW OFFICE"
-description: "Key issues and procedures under Korean law for contract performance, unpaid amounts, loan repayment, damages, and contract termination."
+title: "Unpaid Invoices and Contract Disputes in Korea — K LAW OFFICE"
+description: "A customer in Korea has missed a payment. Check the terms, delivery records and objections before choosing negotiation, a payment order or a lawsuit."
 language: "en"
 canonical_url: "https://klawoffice.kr/guide-contract-disputes"
 alternate_language_url: "https://klawoffice.kr/ko/guide-contract-disputes"
 alternate_language_url_ja: "https://klawoffice.kr/ja/guide-contract-disputes"
 publisher: "K LAW OFFICE"
-date_modified: "2026-12-17"
+date_modified: "2026-12-18"
 ---
 
 Legal Guide · Civil
@@ -17,9 +17,9 @@ What to review when contractual obligations are not performed, payment remains o
 
 Presented by K LAW OFFICE
 
-## What Should You Check First?
+## A customer in Korea has not paid my invoice. What should I check first?
 
-The starting point is not simply whether an amount remains unpaid. The contract, the parties' actual performance, their communications, and the available evidence should be reviewed together.
+Start with the agreed payment date and any conditions for payment, such as delivery or acceptance of the work. Compare the contract with delivery records and messages to see whether the customer disputes the amount, the work or the due date.
 
 -   **The parties and their authority:** Confirm the correct legal names of the parties and whether the person who signed or communicated on behalf of a company had the relevant authority.
 -   **The agreed obligations:** Identify what each party was required to deliver, perform, approve, or pay, and when those obligations became due.

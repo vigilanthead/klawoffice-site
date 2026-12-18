@@ -1,12 +1,12 @@
 ---
-title: "Police Investigation in Korea — K LAW OFFICE"
-description: "What foreigners should know when contacted by Korean police, including procedural rights and practical steps."
+title: "Police Questioning in Korea and How to Ask for an Interpreter — K LAW OFFICE"
+description: "Learn how to ask Korean police why they called, check whether you are a suspect or witness, request an interpreter and prepare for questioning."
 language: "en"
 canonical_url: "https://klawoffice.kr/guide-police"
 alternate_language_url: "https://klawoffice.kr/ko/guide-police"
 alternate_language_url_ja: "https://klawoffice.kr/ja/guide-police"
 publisher: "K LAW OFFICE"
-date_modified: "2026-12-17"
+date_modified: "2026-12-18"
 ---
 
 Legal Guide · Criminal
@@ -17,9 +17,9 @@ What foreigners should know when contacted by Korean police
 
 Presented by K LAW OFFICE
 
-## Does a call from the police mean I am a suspect?
+## The police in Korea asked me to come in. Am I a suspect?
 
-A call from the police alone does not mean you are a suspect. The police may be contacting you as a witness, complainant, or victim. Ask why they are calling and in what capacity they want to speak with you.
+A call from Korean police does not tell you whether you are a suspect (피의자). Officers may want to speak to you as a witness (참고인), a victim or the person who filed a complaint. Ask why they want to speak with you and what your role is before the interview.
 
 ## How can I ask about my role and request an interpreter?
 

@@ -1,12 +1,12 @@
 ---
-title: "Filing a Criminal Complaint in Korea — K LAW OFFICE"
-description: "How foreigners can file a criminal complaint in Korea, from preparing the complaint through the investigation process."
+title: "Criminal Complaints in Korea and Evidence to Prepare — K LAW OFFICE"
+description: "Learn what a criminal complaint (고소) involves in Korea, who may file one, how to organize evidence and what to expect after filing."
 language: "en"
 canonical_url: "https://klawoffice.kr/guide-criminal-complaint"
 alternate_language_url: "https://klawoffice.kr/ko/guide-criminal-complaint"
 alternate_language_url_ja: "https://klawoffice.kr/ja/guide-criminal-complaint"
 publisher: "K LAW OFFICE"
-date_modified: "2026-12-17"
+date_modified: "2026-12-18"
 ---
 
 Legal Guide · Criminal
@@ -17,9 +17,11 @@ How to file a complaint and what to expect from the investigation process
 
 Presented by K LAW OFFICE
 
-## What Is a Criminal Complaint?
+## I reported a crime in Korea. Does that count as a criminal complaint?
 
-In Korea, a criminal complaint (고소, goso) is a formal request by a victim or another legally authorized complainant for an alleged offender to be investigated and prosecuted. It differs from an accusation by a third party (고발, gobal). A clear complaint can help identify the alleged offence, chronology, and supporting evidence, but it does not guarantee prosecution or a particular result.
+Reporting an incident does not automatically amount to a criminal complaint (고소). A victim or another person entitled to file a complaint must tell the investigating authority what happened and ask that the offender be punished.
+
+This differs from an accusation by a third party (고발). A timeline and supporting evidence can help explain the complaint, but filing does not guarantee prosecution or a particular outcome.
 
 ## Who Can File
 

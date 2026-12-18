@@ -1,8 +1,10 @@
 """Synchronise the declared content revision and asset hashes. No implicit 'today'."""
 from datetime import date
 from hashlib import sha256
+from html import escape, unescape
 from pathlib import Path
 import argparse
+import json
 import re
 
 parser = argparse.ArgumentParser(description=__doc__)
@@ -20,6 +22,30 @@ def one(pattern, replacement, s):
     if n!=1:
         raise ValueError(f'{f} expected one field for {pattern}')
     return result
+
+def sync_guide(src, title, description, value):
+    """Use the editorial title and description, and quote only the visible opening answer."""
+    article = src.split('<article class="guide-main">', 1)[1].split('</article>', 1)[0]
+    opening = re.match(r'\s*<p>([^<]+)</p>', article.partition('</h2>')[2])
+    if not opening:
+        raise ValueError(f'{f}: start the first answer with a plain text paragraph')
+    answer = ' '.join(unescape(opening[1]).split())
+    src = one(r'(<title>)[^<]*(</title>)', escape(title, quote=False), src)
+    for field, text in [('name="description"', description),
+                        ('property="og:title"', title), ('property="og:description"', description)]:
+        attribute = escape(text, quote=False).replace('"', '&quot;')
+        src = one(r'(<meta '+field+r' content=")[^"]*(")', attribute, src)
+    block = r'(?s)(<script type="application/ld\+json">)(?P<body>.*?)(</script>)'
+    match = re.search(block, src)
+    if not match or len(re.findall(block, src)) != 1:
+        raise ValueError(f'{f}: expected one JSON-LD script')
+    data = json.loads(match['body'])
+    if data.get('@type') != 'Article' or not answer:
+        raise ValueError(f'{f}: missing article or answer')
+    data.update(description=description, abstract=answer, dateModified=value)
+    # A literal closing tag must never end the JSON script early.
+    structured = json.dumps(data, ensure_ascii=False, indent=2).replace('<', r'\u003c')
+    return src[:match.start('body')] + structured + src[match.end('body'):]
 
 xml=Path('sitemap.xml')
 sitemap=xml.read_text()
@@ -47,7 +73,7 @@ for lang in ('','ko','ja'):
                     f'{title}]({url}): {description}',catalog)
         sitemap=one(r'(<loc>'+re.escape(url)+r'</loc>\s*<lastmod>)[^<]*(</lastmod>)',value,sitemap)
         if f.name.startswith('guide-'):
-            src=one(r'("dateModified":\s*")[^"]+(")',value,src)
+            src=sync_guide(src,title,description,value)
             src=one(r'(property="article:modified_time" content=")[^"]+(")',value,src)
             src=one(r'(<time datetime=")[^"]+(")',value,src)
             src=one(r'(<time datetime="[^"]+">)[^<]*(</time>)',value,src)
